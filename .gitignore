@@ -1,0 +1,24 @@
+# Hemmeligheder - må aldrig deles
+.env
+.mcp.local.json
+*.log
+
+# LocalWP / WordPress
+wp-content/uploads/
+wp-config.php
+
+# Site-backups (hele databasen inkl. brugere)
+*.wpress
+
+# Lokale backups af indstillinger før ændringer
+backups/
+
+# Værktøjer
+.playwright-cli/
+node_modules/
+.DS_Store
+.taste-skill/
+
+# Brugerens egne kildefiler (store) og macOS-mappeikon
+Assets/
+Icon?

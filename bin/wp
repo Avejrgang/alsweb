@@ -1,0 +1,13 @@
+#!/bin/bash
+# WP-CLI against the LocalWP copy (alsbylocal.local). The site must be running in LocalWP.
+LOCAL="$HOME/Library/Application Support/Local"
+PHP="$LOCAL/lightning-services/php-8.2.29+0/bin/darwin-arm64/bin/php"
+INI="$LOCAL/run/GoP5yUY8Z/conf/php/php.ini"
+PHAR="/Applications/Local.app/Contents/Resources/extraResources/bin/wp-cli/wp-cli.phar"
+SITE="$HOME/Local Sites/alsbylocal/app/public"
+
+if [ ! -S "$LOCAL/run/GoP5yUY8Z/mysql/mysqld.sock" ]; then
+  echo "wp: the site is not running – press 'Start site' in LocalWP" >&2
+  exit 1
+fi
+exec "$PHP" -c "$INI" -d memory_limit=1024M -d error_reporting=E_ALL\&~E_DEPRECATED "$PHAR" --path="$SITE" "$@"
