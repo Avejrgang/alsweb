@@ -20,5 +20,5 @@ node_modules/
 .taste-skill/
 
 # Brugerens egne kildefiler (store) og macOS-mappeikon
-Assets/
+/Assets/
 Icon?
