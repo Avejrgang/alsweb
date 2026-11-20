@@ -129,3 +129,6 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
 - Nyt design i eget blok-tema `alsby` (se `PLAN.md`). Elementor udfases; rør ikke Elementor-kittets farver.
   Temaet ligger i **`theme/alsby/`** i projektmappen og er symlinket ind i LocalWP's `wp-content/themes/alsby`.
   Design-tokens (farver, DM Sans, skriftstørrelser, afstande, radius) ligger i `theme/alsby/theme.json` – brug presets, ikke hårde værdier.
+- **Header-skifter** (20/11): forsiden har to toppe – video (`AlsbyHeader_WEB.mp4/.webm` i mediebiblioteket, autoplay +
+  muted + loop, pauseknap) og klassisk. Knap nederst til venstre skifter (gemmes i `localStorage`, standard = video).
+  Slås fra med `ALSBY_HEADER_SWITCH` i `functions.php`. Beslut før go live, om knappen skal blive.

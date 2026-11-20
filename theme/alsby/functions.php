@@ -100,3 +100,31 @@ add_shortcode( 'alsby_population', function ( $atts ) {
 	$data = alsby_population_data();
 	return 'year' === $atts['part'] ? (string) $data['year'] : number_format_i18n( $data['number'] );
 } );
+
+/**
+ * Header switcher (design preview): a button bottom-left on the front page that swaps
+ * between the classic hero and the video hero. Remove or set to false before go-live
+ * if only one header should remain.
+ */
+const ALSBY_HEADER_SWITCH = true;
+
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	// Set the mode before paint to avoid a flash of the wrong header.
+	echo "<script>(function(){var m='video';try{m=localStorage.getItem('alsby-header')||m}catch(e){}document.documentElement.setAttribute('data-header',m)})();</script>\n";
+}, 1 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_front_page() ) {
+		wp_enqueue_script( 'alsby-header', get_theme_file_uri( 'assets/header.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+} );
+
+add_action( 'wp_footer', function () {
+	if ( ! ALSBY_HEADER_SWITCH || ! is_front_page() ) {
+		return;
+	}
+	echo '<button type="button" class="header-switch"><i class="ph-bold ph-swap" aria-hidden="true"></i><span>Header:</span> <strong class="header-switch__label">Video</strong></button>';
+} );

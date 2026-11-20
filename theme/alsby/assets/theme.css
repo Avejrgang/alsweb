@@ -207,3 +207,44 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .news-card--boxed:has(a:focus-visible) { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 .single .wp-block-post-content .wp-block-image img, .single .wp-block-gallery img { border-radius: var(--wp--custom--radius--small); }
 .news-card--boxed .wp-block-post-featured-image img { width: 100%; }
+
+/* ===== Header switcher + video hero (front page) ===== */
+html:not([data-header="video"]) .fp-hero-video { display: none; }
+html[data-header="video"] .fp-hero { display: none; }
+
+.fp-hero-video { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(100svh, 56rem); margin-top: calc(-1 * var(--site-header-h, 5.5rem)) !important; color: var(--wp--preset--color--base); background: var(--wp--preset--color--dark); }
+.fp-hero-video__media { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.fp-hero-video::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--dark) 55%, transparent) 0%, color-mix(in srgb, var(--wp--preset--color--dark) 10%, transparent) 30%, color-mix(in srgb, var(--wp--preset--color--dark) 35%, transparent) 55%, color-mix(in srgb, var(--wp--preset--color--dark) 88%, transparent) 100%); }
+.fp-hero-video__content { width: 100%; padding-block: calc(var(--site-header-h, 5.5rem) + var(--wp--preset--spacing--60)) var(--wp--preset--spacing--60); }
+.fp-hero-video__content > * { margin-block: 0; }
+.fp-hero-video__content > * + * { margin-top: var(--wp--preset--spacing--30); }
+.fp-hero-video .eyebrow { color: var(--wp--preset--color--light); }
+.fp-hero-video__title { color: var(--wp--preset--color--base); text-shadow: 0 2px 24px rgb(0 0 0 / .25); }
+.fp-hero-video__row { margin-top: var(--wp--preset--spacing--40) !important; gap: var(--wp--preset--spacing--40); }
+.fp-hero-video .wp-block-button.is-style-outline > .wp-block-button__link { color: var(--wp--preset--color--base); }
+.fp-hero-video .wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--wp--preset--color--base); color: var(--wp--preset--color--dark); border-color: var(--wp--preset--color--base); }
+.fp-hero-video .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover { background: var(--wp--preset--color--light); color: var(--wp--preset--color--dark); }
+.fp-hero-video .fp-stat { border-left-color: var(--wp--preset--color--accent); }
+.fp-hero-video__toggle { position: absolute; right: var(--wp--preset--spacing--40); bottom: var(--wp--preset--spacing--40); z-index: 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid color-mix(in srgb, var(--wp--preset--color--base) 60%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--wp--preset--color--dark) 50%, transparent); color: var(--wp--preset--color--base); font-size: 1.1rem; cursor: pointer; }
+.fp-hero-video__toggle:hover { background: var(--wp--preset--color--dark); }
+.fp-hero-video__toggle:focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+@media (max-width: 781px) { .fp-hero-video__toggle { top: calc(var(--site-header-h, 4.5rem) + .75rem); bottom: auto; } }
+
+/* Header sits transparently on top of the video until you scroll */
+.site-header { transition: background-color .25s ease, border-color .25s ease; }
+.site-header.is-over-video { background-color: transparent !important; border-bottom-color: transparent; }
+.site-header.is-over-video .site-brand a,
+.site-header.is-over-video .site-nav > .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content,
+.site-header.is-over-video .site-nav .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content,
+.site-header.is-over-video .wp-block-navigation-submenu__toggle,
+.site-header.is-over-video .wp-block-navigation__responsive-container-open { color: var(--wp--preset--color--base) !important; }
+
+/* Switcher button, bottom-left */
+.header-switch { position: fixed; left: 1rem; bottom: 1rem; z-index: 1000; display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1rem; border: 0; border-radius: var(--wp--custom--radius--pill); background: var(--wp--preset--color--dark); color: var(--wp--preset--color--base); font: inherit; font-size: var(--wp--preset--font-size--small); box-shadow: 0 6px 20px rgb(0 0 0 / .2); cursor: pointer; }
+.header-switch strong { color: var(--wp--preset--color--accent); }
+.header-switch:hover { background: color-mix(in srgb, var(--wp--preset--color--dark) 85%, var(--wp--preset--color--base)); }
+.header-switch:focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .site-header { transition: none; } }
+.home .wp-site-blocks > .site-main { margin-block-start: 0; }
+@media (max-width: 600px) { .fp-hero-video p br { display: none; } }
+@media (max-width: 781px) { .fp-hero-video__content { padding-bottom: calc(var(--wp--preset--spacing--60) + 3.5rem); } }
