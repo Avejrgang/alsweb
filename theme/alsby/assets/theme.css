@@ -224,10 +224,6 @@ html[data-header="video"] .fp-hero { display: none; }
 .fp-hero-video .wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--wp--preset--color--base); color: var(--wp--preset--color--dark); border-color: var(--wp--preset--color--base); }
 .fp-hero-video .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover { background: var(--wp--preset--color--light); color: var(--wp--preset--color--dark); }
 .fp-hero-video .fp-stat { border-left-color: var(--wp--preset--color--accent); }
-.fp-hero-video__toggle { position: absolute; right: var(--wp--preset--spacing--40); bottom: var(--wp--preset--spacing--40); z-index: 3; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid color-mix(in srgb, var(--wp--preset--color--base) 60%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--wp--preset--color--dark) 50%, transparent); color: var(--wp--preset--color--base); font-size: 1.1rem; cursor: pointer; }
-.fp-hero-video__toggle:hover { background: var(--wp--preset--color--dark); }
-.fp-hero-video__toggle:focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
-@media (max-width: 781px) { .fp-hero-video__toggle { top: calc(var(--site-header-h, 4.5rem) + .75rem); bottom: auto; } }
 
 /* Header sits transparently on top of the video until you scroll */
 .site-header { transition: background-color .25s ease, border-color .25s ease; }

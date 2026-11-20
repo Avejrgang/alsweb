@@ -130,7 +130,7 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
   Temaet ligger i **`theme/alsby/`** i projektmappen og er symlinket ind i LocalWP's `wp-content/themes/alsby`.
   Design-tokens (farver, DM Sans, skriftstørrelser, afstande, radius) ligger i `theme/alsby/theme.json` – brug presets, ikke hårde værdier.
 - **Header-skifter** (20/11): forsiden har to toppe – video (`AlsbyHeader_WEB.mp4/.webm` i mediebiblioteket, autoplay +
-  muted + loop, pauseknap) og klassisk. Knap nederst til venstre skifter (gemmes i `localStorage`, standard = video).
+  muted + loop; pauseknap fjernet 20/11 efter ønske – reduceret bevægelse respekteres stadig) og klassisk. Knap nederst til venstre skifter (gemmes i `localStorage`, standard = video).
   Slås fra med `ALSBY_HEADER_SWITCH` i `functions.php`. Beslut før go live, om knappen skal blive.
 - **Logo + favicon** (20/11; logo skiftet til `ALSbyLogo_U tag.svg` – uden tagline – samme dag): logoet indsat inline i header og footer (erstatter site-title via filter i
   `functions.php`; fil `theme/alsby/assets/alsby-logo.svg`, original i `assets/brand/`). Farver styres med CSS-variabler:
