@@ -186,3 +186,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .page-section .wp-block-embed { margin-block: var(--wp--preset--spacing--40); }
 .page-ticket { overflow-x: auto; max-width: 100%; }
 .page-ticket table { max-width: 100%; }
+
+/* Tables and file downloads in content */
+.wp-block-table { overflow-x: auto; }
+.wp-block-table table { border-collapse: collapse; width: 100%; font-size: var(--wp--preset--font-size--small); }
+.wp-block-table td, .wp-block-table th { padding: .6rem .75rem; border: 1px solid color-mix(in srgb, var(--wp--preset--color--dark) 18%, transparent); vertical-align: top; text-align: left; }
+.wp-block-table tr:first-child td { background: color-mix(in srgb, var(--wp--preset--color--light) 35%, var(--wp--preset--color--base)); font-weight: 700; }
+.wp-block-file { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); border: 1px solid color-mix(in srgb, var(--wp--preset--color--dark) 18%, transparent); border-radius: var(--wp--custom--radius--medium); }
+.wp-block-file > a:first-child { font-weight: 700; }
+.wp-block-file .wp-block-file__button { margin-left: auto; padding: .5em 1.25em; font-size: var(--wp--preset--font-size--small); }
+
+/* Archive cards: same frame with or without an image */
+.wp-block-post-template > li:has(.news-card--boxed) { display: flex; }
+.news-card--boxed { position: relative; width: 100%; height: 100%; padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30) var(--wp--preset--spacing--40); border: 1px solid color-mix(in srgb, var(--wp--preset--color--dark) 18%, transparent); border-radius: var(--wp--custom--radius--medium); transition: border-color .2s ease; }
+.news-card--boxed > * { margin: 0; }
+.news-card--boxed .wp-block-post-featured-image { width: 100%; margin-bottom: .5rem; }
+.news-card--boxed:not(:has(.wp-block-post-featured-image)) { padding-top: var(--wp--preset--spacing--40); padding-inline: var(--wp--preset--spacing--40); }
+.news-card--boxed .wp-block-post-title a::after { content: ""; position: absolute; inset: 0; }
+.news-card--boxed:hover { border-color: var(--wp--preset--color--dark); }
+.news-card--boxed:has(a:focus-visible) { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.single .wp-block-post-content .wp-block-image img, .single .wp-block-gallery img { border-radius: var(--wp--custom--radius--small); }
+.news-card--boxed .wp-block-post-featured-image img { width: 100%; }

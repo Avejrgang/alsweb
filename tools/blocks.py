@@ -39,7 +39,12 @@ def autop(raw):
     raw = raw.replace('\r', '')
     raw = re.sub(r'</?(div|section|article)\b[^>]*>', '\n\n', raw, flags=re.I)
     raw = re.sub(r'(<br\s*/?>\s*)+(?=\n\n|$)', '', raw)
-    parts = re.split(r'(<(?:%s)\b[^>]*>.*?</(?:%s)>|<hr[^>]*/?>)' % (BLOCK_TAGS, BLOCK_TAGS), raw, flags=re.S | re.I)
+    pat = re.compile(r'<(%s)\b[^>]*>.*?</\1>|<hr[^>]*/?>' % BLOCK_TAGS, flags=re.S | re.I)
+    parts, pos = [], 0
+    for m in pat.finditer(raw):
+        parts += [raw[pos:m.start()], m.group(0)]
+        pos = m.end()
+    parts.append(raw[pos:])
     out = []
     for part in parts:
         if not part or not part.strip():
@@ -118,6 +123,12 @@ def html_to_blocks(raw, heading_base=3):
     """Convert Elementor rich text to a list of block strings."""
     blocks = []
     for tag, inner in autop(raw):
+        if tag == 'table':
+            t = re.sub(r'<(/?)(tbody|thead|tr|td|th)\b[^>]*>', r'<\1\2>', inner)
+            t = re.sub(r'<(?!/?(tbody|thead|tr|td|th|strong|em|a|br)\b)[^>]+>', '', t)
+            t = strip_inline(t)
+            blocks.append('<!-- wp:table -->\n<figure class="wp-block-table"><table>%s</table></figure>\n<!-- /wp:table -->' % t)
+            continue
         if tag in ('ul', 'ol'):
             items = [strip_inline(li) for li in re.findall(r'<li[^>]*>(.*?)</li>', inner, flags=re.S)]
             items = [i for i in items if i]

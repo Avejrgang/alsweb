@@ -135,6 +135,15 @@ def convert(data, headings=None):
             link = (s.get('link') or {}).get('url')
             if link and s.get('text'):
                 blocks.append(paragraph('<a href="%s">%s</a>' % (local(link) or link, _html.escape(s['text'])), cls='fp-more'))
+        elif t in ('pdfjs_viewer', 'pdf_viewer'):
+            f = s.get('pdfjs_file') or s.get('pdf_file') or s.get('pdf_url') or {}
+            url = local(f.get('url', ''))
+            if url:
+                name = _html.escape(url.rsplit('/', 1)[-1].replace('.cleaned', '').rsplit('.', 1)[0].replace('-', ' ').replace('_', ' '))
+                a = {'href': url}
+                if f.get('id'):
+                    a['id'] = int(f['id'])
+                blocks.append('<!-- wp:file%s -->\n<div class="wp-block-file"><a href="%s">%s (PDF)</a><a href="%s" class="wp-block-file__button wp-element-button" download>Hent</a></div>\n<!-- /wp:file -->' % (attrs(a), url, name, url))
         elif t == 'html':
             if s.get('html', '').strip():
                 blocks.append(raw_html(s['html'].strip()))
