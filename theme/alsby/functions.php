@@ -158,3 +158,11 @@ add_action( 'wp_head', function () {
 	printf( '<link rel="icon" href="%s" type="image/png" sizes="32x32">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon-32.png' ) . '?v=' . $v ) );
 	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/apple-touch-icon.png' ) . '?v=' . $v ) );
 }, 99 );
+
+// Lightbox for galleries: only loaded on pages that contain a gallery block.
+add_action( 'wp_enqueue_scripts', function () {
+	$post = get_post();
+	if ( is_singular() && $post && has_block( 'core/gallery', $post ) ) {
+		wp_enqueue_script( 'alsby-lightbox', get_theme_file_uri( 'assets/lightbox.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+} );
