@@ -51,7 +51,7 @@ Efter hver fase: én skærmbillede-runde (desktop + mobil) og en kort status her
 - [x] Fase 0 – Fundament (20/11): git, tema-skelet `theme/alsby` (linket ind i LocalWP, ikke aktiveret), `theme.json` med ny palet + DM Sans (lokal, variabel) + skala, Phosphor i editoren, hastighed målt (`docs/performance-baseline.md`)
 - [x] Fase 1 – Rammen (20/11): sticky header (ordmærke "Als By.", menu fra wp_navigation 4182, orange Billetsalg-knap, mørkegrøn mobilmenu), mørkegrøn footer, skabeloner (side, nyhed, nyhedsoversigt, arkiv, søgning, 404). Temaet er aktiveret lokalt. NB: LocalWP skal have adgang til Skrivebordet (macOS), ellers hænger PHP.
 - [x] Fase 2 – Forsiden (20/11, første version): blokke i `content/front-page.html` (kilden – opdater siden med `./bin/wp post update 1532 content/front-page.html`), skabelon `front-page.html`. Sektioner: hero med panorama + 912 indbyggere, 8 genveje, 3 seneste nyheder, lysegrønt oplevelses-banner, hverdagskort (Als Hallen, Havbakkebussen, stadion, aviser), mørkegrøn fremtidsvisioner + video (youtube-nocookie), galleri. Elementor slået fra på siden; backup i `backups/2026-11-20-frontpage/`. Afventer brugerens godkendelse.
-- [ ] Fase 3a – Simple sider
+- [x] Fase 3a – Simple sider (20/11): Aviser, Kalender (Conventus-script bevaret), Links (testside), Vandrestier, Overnatning, Nyttig Info (112-boks + foldeblokke), Institutioner (kort), Oplevelser (hurtignavigation + sektioner), Om alsby.dk. Bygges med `python3 -I tools/build_phase3a.py` → `content/pages/`, lægges ind med `tools/apply_pages.sh` (bruger --user=1, så scripts bevares). Backups i `backups/2026-11-20-phase3a/`.
 - [ ] Fase 3b – Tunge sider
 - [ ] Fase 4 – Nyheder
 - [ ] Fase 5 – Oprydning
