@@ -184,3 +184,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .page-map { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--wp--custom--radius--medium); }
 .page-gallery img { border-radius: var(--wp--custom--radius--small); }
 .page-section .wp-block-embed { margin-block: var(--wp--preset--spacing--40); }
+.page-ticket { overflow-x: auto; max-width: 100%; }
+.page-ticket table { max-width: 100%; }

@@ -9,6 +9,7 @@ Aftalt 20/11: vi bygger designet færdigt først og tager tekst/links samlet til
 - [ ] Fremtidsvisioner: udviklingsplanen er fra 2017–2022 – skal den opdateres eller markeres som historisk?
 - [ ] Fremtidsvisioner: overskriften "Link til aktuelle kontaktoplysninger" står som overskrift uden link.
 - [ ] Om Byen: "912 indbyggere (2024)" – opdatér tal hvert år.
+- [ ] Foreninger: "xx forening – Info kommer" (pladsholder) er udeladt; nu en "Mangler din forening?"-boks. Billetsalg-sidens titel står med VERSALER.
 - [ ] Billeder uden alt-tekst (Oplevelser, Institutioner, Om Byen, Fremtidsvisioner).
 
 ## Links
