@@ -66,7 +66,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 /* ===== Front page ===== */
 .fp > .alignfull { margin-block: 0; }
 .fp-rounded img, .fp-rounded iframe, .fp-hero__image img { border-radius: var(--wp--custom--radius--large); }
-.fp-hero__title { max-width: 12ch; }
+.fp-hero__title { margin-top: 0.5rem; }
+.fp-hero .eyebrow { margin: 0; }
 .fp-hero__image img { width: 100%; aspect-ratio: 2000 / 550; object-fit: cover; }
 @media (max-width: 781px) { .fp-hero__image img { aspect-ratio: 4 / 3; object-position: 30% 50%; } }
 
