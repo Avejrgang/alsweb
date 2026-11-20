@@ -82,10 +82,7 @@ pages[(1056, 'kalender')] = [
           cls='page-callout', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'}),
 ]
 
-# ---- Links (2189): test page, kept as-is in content ----
-links_script = next(widgets(load(2189), 'html'))['settings']['html'].strip()
-links_text = next(widgets(load(2189), 'text-editor'))['settings']['editor']
-pages[(2189, 'links')] = html_to_blocks(links_text) + [group([raw_html(links_script)], cls='page-embed')]
+# Links (2189) was a test page – moved to trash 20/11.
 
 # ---- Vandrestier i Als (1790) ----
 pages[(1790, 'vandrestier-i-als')] = [
@@ -188,6 +185,13 @@ FIXES = {
     '>LINK til info<': '>Als Fjernvarmeværk på Krak<',
     '>https://www.mariagerfjord.dk/by-land-og-bolig/natur-vand-og-miljoe/drikkevand/drikkevand#als-vandvaerk-distributionsanlaeg-7d<': '>Als Vandværk hos Mariagerfjord Kommune<',
     '>Link til hjemmeside<': '>Genbrugspladser i Mariagerfjord Kommune<',
+    '<!-- wp:paragraph -->\n<p>Hjemmeside</p>\n<!-- /wp:paragraph -->': '',
+    # Dead links found in the link check 20/11 (new working addresses)
+    'href="http://alskro.dk"': 'href="https://alskrobad.dk/"',
+    'href="http://www.alskro.dk/"': 'href="https://alskrobad.dk/"',
+    'href="https://www.alskro.dk/"': 'href="https://alskrobad.dk/"',
+    'href="https://hadsundprovsti.dk/node/2025/"': 'href="https://www.alskirke.dk/"',
+    'href="https://regionsklinikker.rn.dk/Regionsklinik-Skelund">Regionsklinik Skelunds hjemmeside<': 'href="https://regionsklinikker.rn.dk/">Regionsklinikker i Region Nordjylland<',
 }
 for name in os.listdir(OUT):
     path = os.path.join(OUT, name)

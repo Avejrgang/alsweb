@@ -55,7 +55,12 @@ pages[(104, 'ombyen')] = [lead('Byen ved Guldkysten – en lille, charmerende by
 
 # Fremtidsvisioner (309)
 blocks, toc = convert(load(309))
-pages[(309, 'fremtidsvisioner')] = [lead('Udviklingsplanen for Als – lavet af borgerne i Als i samarbejde med Mariagerfjord Kommune.'), chips(toc)] + sectioned(blocks)
+note = group([icon_par('ph-info'),
+              group([heading('Planen er fra 2017–2022', 2, 'large'),
+                     paragraph('Udviklingsplanen beskriver arbejdet, som det så ud dengang. Vil du vide, hvor projekterne står i dag, så spørg <a href="https://www.facebook.com/Als-i-Aktion-507008789682593/">Als i Aktion</a>.', size='small')],
+                    layout={'type': 'flex', 'orientation': 'vertical'}, cls='page-callout__text')],
+             cls='page-callout', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'})
+pages[(309, 'fremtidsvisioner')] = [lead('Udviklingsplanen for Als – lavet af borgerne i Als i samarbejde med Mariagerfjord Kommune.'), note, chips(toc)] + sectioned(blocks)
 
 # Kontakt (73)
 osm = ('<iframe class="page-map" title="Kort over Als" loading="lazy" '

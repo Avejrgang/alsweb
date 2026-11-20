@@ -6,7 +6,7 @@ images become a gallery. Used for text-heavy pages and, later, news posts.
 import html as _html
 import re
 
-from blocks import (attrs, details, heading, html_to_blocks, image, list_block, paragraph, raw_html,
+from blocks import (attrs, is_dead, details, heading, html_to_blocks, image, list_block, paragraph, raw_html,
                     strip_inline)
 
 OVERRIDES = {'JENS JENSEN': 'Jens Jensen', 'HISTORIE ALS SOGN': 'Als sogns historie'}
@@ -86,6 +86,8 @@ def convert(data, headings=None):
             img = s.get('image') or {}
             if img.get('id'):
                 link = (s.get('link') or {}).get('url') if s.get('link_to') == 'custom' else None
+                if is_dead(link):
+                    link = None
                 if link:
                     flush()
                     blocks.append(image(int(img['id']), local(img['url']), '', cls='page-figure', link=link))

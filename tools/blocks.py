@@ -4,9 +4,21 @@ Used by the page build scripts in tools/. Pure standard library.
 """
 import html as _html
 import json
+import os
 import re
 
 BLOCK_TAGS = r'p|ul|ol|h[1-6]|figure|hr|table|div|blockquote'
+
+# Links that were dead in the link check on 20/11-2026. The text stays, the link goes.
+DEAD_LINKS = (
+    'helberskov.eu', 'ibaghaven.dk', 'kaempemoeller-alsenge.dk',
+    'visitmariagerfjord.dk/sites/default/files/asp/', 'cbmr.ku.dk/staff_overview', 'ikm.ku.dk/kontakt/ansatte',
+    'pure.au.dk/portal/', 'rn.dk/sundhed/patient-i-region-nordjylland/coronavirus', 'mariagerfjord.dk/Vindmoeller',
+)
+
+
+def is_dead(href):
+    return any(d in (href or '') for d in DEAD_LINKS)
 
 
 def attrs(d):
@@ -31,6 +43,7 @@ def strip_inline(s):
         href = href.replace('http://alsby.dk', '').replace('https://alsby.dk', '').replace('http://alsbylocal.local', '')
         return '<a href="%s">' % href
     s = re.sub(r'<a\b([^>]*)>', link, s)
+    s = re.sub(r'<a href="([^"]*)">(.*?)</a>', lambda m: m.group(2) if is_dead(m.group(1)) else m.group(0), s, flags=re.S)
     return s.strip()
 
 
@@ -104,7 +117,16 @@ def list_block(items, ordered=False, cls=None):
     return '<!-- wp:list%s -->\n<%s class="%s">%s</%s>\n<!-- /wp:list -->' % (attrs(a), tag, c, lis, tag)
 
 
+_ALT_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'content', 'alt-texts.json')
+try:
+    with open(_ALT_FILE) as _f:
+        ALT_TEXTS = {int(k): v for k, v in json.load(_f).items()}
+except OSError:
+    ALT_TEXTS = {}
+
+
 def image(att_id, url, alt='', cls=None, size='large', link=None, ratio=None):
+    alt = alt or ALT_TEXTS.get(att_id, '')
     a = {'id': att_id, 'sizeSlug': size, 'linkDestination': 'custom' if link else 'none'}
     if ratio:
         a['aspectRatio'] = ratio
