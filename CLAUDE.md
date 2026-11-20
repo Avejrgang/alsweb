@@ -122,6 +122,8 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
   - Hvid `#ffffff` – baggrund.
   - **Kontrastregler:** orange ALDRIG som tekst/ikon på hvid (1,9:1) eller lysegrøn (1,3:1); orange er
     fint på mørkegrøn (6,6:1) og som baggrund med mørkegrøn tekst. Aldrig hvid tekst på orange.
+- **Ingen farvede kantstriber på kort/bokse** (20/11, brugerens ønske): ingen `border-top`/`border-left` i
+  farve som pynt øverst eller i siden af kort, kasser eller fliser. Kort afgrænses med neutral kant eller flade.
 - Nyt design i eget blok-tema `alsby` (se `PLAN.md`). Elementor udfases; rør ikke Elementor-kittets farver.
   Temaet ligger i **`theme/alsby/`** i projektmappen og er symlinket ind i LocalWP's `wp-content/themes/alsby`.
   Design-tokens (farver, DM Sans, skriftstørrelser, afstande, radius) ligger i `theme/alsby/theme.json` – brug presets, ikke hårde værdier.
