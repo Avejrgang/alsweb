@@ -211,7 +211,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 html:not([data-header="video"]) .fp-hero-video { display: none; }
 html[data-header="video"] .fp-hero { display: none; }
 
-.fp-hero-video { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: min(100svh, 56rem); margin-top: calc(-1 * var(--site-header-h, 5.5rem)) !important; color: var(--wp--preset--color--base); background: var(--wp--preset--color--dark) url("/wp-content/uploads/2026/11/alsby-header-poster-1536x864.jpg") center / cover no-repeat; }
+.fp-hero-video { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; margin-top: calc(-1 * var(--site-header-h, 5.5rem)) !important; color: var(--wp--preset--color--base); background: var(--wp--preset--color--dark) url("/wp-content/uploads/2026/11/alsby-header-poster-1536x864.jpg") center / cover no-repeat; }
 .fp-hero-video__media { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .fp-hero-video::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--wp--preset--color--dark) 55%, transparent) 0%, color-mix(in srgb, var(--wp--preset--color--dark) 10%, transparent) 30%, color-mix(in srgb, var(--wp--preset--color--dark) 35%, transparent) 55%, color-mix(in srgb, var(--wp--preset--color--dark) 88%, transparent) 100%); }
 .fp-hero-video__content { position: relative; z-index: 2; width: 100%; padding-block: calc(var(--site-header-h, 5.5rem) + var(--wp--preset--spacing--60)) var(--wp--preset--spacing--60); }
@@ -257,9 +257,9 @@ body:has(.wp-block-navigation__responsive-container.is-menu-open) .header-switch
 .alsby-logo__text { fill: var(--logo-text, #fff); transition: fill .25s ease; }
 .alsby-logo__tagline { fill: var(--logo-tagline, #fab200); transition: fill .25s ease; }
 .alsby-logo__leaf { fill: var(--logo-leaf, #d3db76); }
-.site-header .alsby-logo-link { height: clamp(2rem, 1.75rem + 1vw, 2.6rem); }
+.site-header .alsby-logo-link { height: clamp(1.5rem, 1.3rem + .75vw, 1.95rem); }
 /* On the white header: dark green text and tagline (orange text on white fails contrast) */
 .site-header { --logo-text: var(--wp--preset--color--dark); --logo-tagline: var(--wp--preset--color--dark); }
 .site-header.is-over-video { --logo-text: #fff; --logo-tagline: #fab200; }
-.site-footer .alsby-logo-link, footer .alsby-logo-link { height: clamp(3rem, 2.6rem + 1.5vw, 4.25rem); }
+.site-footer .alsby-logo-link, footer .alsby-logo-link { height: clamp(2.25rem, 1.95rem + 1.1vw, 3.2rem); }
 @media (prefers-reduced-motion: reduce) { .alsby-logo__text, .alsby-logo__tagline { transition: none; } }
