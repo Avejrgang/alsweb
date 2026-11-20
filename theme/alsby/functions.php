@@ -34,3 +34,8 @@ add_action( 'wp_enqueue_scripts', function () {
 add_action( 'wp_body_open', function () {
 	echo '<span id="top"></span>';
 } );
+
+// Privacy: serve YouTube embeds from the no-cookie domain.
+add_filter( 'embed_oembed_html', function ( $html ) {
+	return str_replace( 'youtube.com/embed/', 'youtube-nocookie.com/embed/', $html );
+} );
