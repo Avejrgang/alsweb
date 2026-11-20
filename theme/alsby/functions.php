@@ -55,3 +55,48 @@ add_action( 'wp_enqueue_scripts', function () {
 		wpcf7_enqueue_styles();
 	}
 }, 20 );
+
+/**
+ * Population of Als from Statistics Denmark (table BY1, area 846-10626 Als).
+ * Cached for a week; the last good value is kept as a fallback if the API is down.
+ *
+ * Usage: [alsby_population] -> "894", [alsby_population part="year"] -> "2026".
+ */
+function alsby_population_data() {
+	$cached = get_transient( 'alsby_population' );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+	$fallback = get_option( 'alsby_population_last', array( 'number' => 894, 'year' => 2026 ) );
+	$response = wp_remote_post( 'https://api.statbank.dk/v1/data', array(
+		'timeout' => 8,
+		'headers' => array( 'Content-Type' => 'application/json' ),
+		'body'    => wp_json_encode( array(
+			'table'     => 'BY1',
+			'format'    => 'CSV',
+			'lang'      => 'da',
+			'variables' => array(
+				array( 'code' => 'BYER', 'values' => array( '84610626' ) ),
+				array( 'code' => 'Tid', 'values' => array( '(1)' ) ), // latest year only
+			),
+		) ),
+	) );
+	$data = $fallback;
+	if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+		$lines = array_filter( array_map( 'trim', explode( "\n", wp_remote_retrieve_body( $response ) ) ) );
+		$row   = str_getcsv( (string) end( $lines ), ';' );
+		if ( 3 === count( $row ) && ctype_digit( $row[1] ) && ctype_digit( $row[2] ) ) {
+			$data = array( 'number' => (int) $row[2], 'year' => (int) $row[1] );
+			update_option( 'alsby_population_last', $data, false );
+		}
+	}
+	// Cache a week on success, an hour if we had to fall back.
+	set_transient( 'alsby_population', $data, $data === $fallback ? HOUR_IN_SECONDS : WEEK_IN_SECONDS );
+	return $data;
+}
+
+add_shortcode( 'alsby_population', function ( $atts ) {
+	$atts = shortcode_atts( array( 'part' => 'number' ), $atts );
+	$data = alsby_population_data();
+	return 'year' === $atts['part'] ? (string) $data['year'] : number_format_i18n( $data['number'] );
+} );

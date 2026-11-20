@@ -14,12 +14,13 @@ Gennemgået 20/11. Linktjek af alle 80 links i indholdet: 60 OK, døde rettet el
 - [x] Alt-tekst på 44 billeder (sider + mediebibliotek), kilde: `content/alt-texts.json`.
 - [x] Skabelonrest `elementor_header_footer` fjernet fra Nyheder (56).
 
+- [x] Claudes tekster godkendt af brugeren (20/11).
+- [x] Baghavens Gmail-adresse må blive stående (20/11).
+- [x] Indbyggertal hentes automatisk fra Danmarks Statistik (BY1, Als 846-10626) via shortcode
+      `[alsby_population]` / `[alsby_population part="year"]` – forside og Om Byen. Cache 1 uge.
+
 ## Venter på brugeren
-- [ ] Tekster skrevet af Claude – godkend/ret: forsidens genvejstekster og "912 – og plads til flere",
-      avisbeskrivelserne, introteksterne øverst på hver side, Foreninger-introen.
-- [ ] Dagplejen Baghaven: privat Gmail-adresse står på siden (stod også på den gamle side) – OK?
 - [ ] Krak-linket (Als Fjernvarmeværk) blokerer automatiske tjek, men virker formentlig i browseren.
-- [ ] Om Byen: "912 indbyggere (2024)" – opdatér hvert år.
 
 ## Til go live (fase 6)
 - [ ] `posts_per_page` = 9 skal også sættes på live.

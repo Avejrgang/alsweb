@@ -81,6 +81,9 @@ pages[(73, 'kontakt')] = [
           cls='page-mapwrap'),
 ]
 
+# Population comes live from Statistics Denmark (shortcode in the theme).
+pages[(104, 'ombyen')] = [b.replace('med 912 indbyggere (2024)', 'med [alsby_population] indbyggere (1. januar [alsby_population part="year"], <a href="https://www.statbank.dk/BY1">Danmarks Statistik</a>)') for b in pages[(104, 'ombyen')]]
+
 for (pid, slug), blocks in pages.items():
     with open(os.path.join(OUT, '%d-%s.html' % (pid, slug)), 'w') as f:
         f.write('\n\n'.join(blocks) + '\n')
