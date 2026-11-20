@@ -39,3 +39,19 @@ add_action( 'wp_body_open', function () {
 add_filter( 'embed_oembed_html', function ( $html ) {
 	return str_replace( 'youtube.com/embed/', 'youtube-nocookie.com/embed/', $html );
 } );
+
+// Contact Form 7: only load its CSS/JS on pages that contain a form.
+add_filter( 'wpcf7_load_js', '__return_false' );
+add_filter( 'wpcf7_load_css', '__return_false' );
+add_action( 'wp_enqueue_scripts', function () {
+	$post = get_post();
+	if ( ! is_singular() || ! $post || ! has_shortcode( $post->post_content, 'contact-form-7' ) ) {
+		return;
+	}
+	if ( function_exists( 'wpcf7_enqueue_scripts' ) ) {
+		wpcf7_enqueue_scripts();
+	}
+	if ( function_exists( 'wpcf7_enqueue_styles' ) ) {
+		wpcf7_enqueue_styles();
+	}
+}, 20 );

@@ -64,7 +64,7 @@ Sådan holder Claude forbruget nede i det daglige:
 |---|---|
 | Node v26.13.1 | ✅ installeret i `~/.local/opt/node` |
 | Statuslinje med Pro-forbrug | ✅ aktiv (`~/.claude/statusline.py`) |
-| LocalWP-kopi på `http://alsbylocal.local` | ✅ importeret 18/11. Slået fra lokalt: Really Simple SSL, W3 Total Cache, 10Web Speed Optimizer, Jetpack |
+| LocalWP-kopi på `http://alsbylocal.local` | ✅ importeret 18/11. Slået fra lokalt: Really Simple SSL, W3 Total Cache, 10Web Speed Optimizer, Jetpack, Elementor (+ Essential Addons, Futurio Extra), Photo Gallery, PDF Viewer for Elementor, Feed Them Social, Gallery Custom Links, Coming Soon, WP Reset (20/11). Aktivt tema: `alsby` |
 | WordPress 7.1.4 / Elementor 4.4.1 | ✅ verificeret 18/11-2026 (MCP Adapter kræver WP 6.9+) |
 | Bruger `claude-editor` (Editor, ID 4) + Application Password "Claude Code" | ✅ lokalt |
 | **MCP Adapter** v0.7.1 → MCP-server `wordpress` | ✅ forbundet (local scope i `~/.claude.json`) |
