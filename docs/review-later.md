@@ -25,3 +25,4 @@ Gennemgået 20/11. Linktjek af alle 80 links i indholdet: 60 OK, døde rettet el
 ## Til go live (fase 6)
 - [ ] `posts_per_page` = 9 skal også sættes på live.
 - [ ] Alt-tekster i mediebiblioteket skal med over.
+- [ ] Menuen (wp_navigation 4182) har fået links på alle undermenupunkter 20/11 – ligger i databasen, skal med over.
