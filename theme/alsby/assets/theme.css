@@ -265,16 +265,16 @@ body:has(.wp-block-navigation__responsive-container.is-menu-open) .header-switch
 .lightbox-trigger:hover { filter: brightness(1.06); }
 .lightbox-trigger:focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 3px; }
 html.lightbox-open { overflow: hidden; }
-.lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .94); color: #fff; overflow: hidden; }
-.lightbox::backdrop { background: rgb(0 0 0 / .94); }
+.lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .5); color: #fff; overflow: hidden; }
+.lightbox::backdrop { background: transparent; }
 .lightbox[open] { display: grid; place-items: center; animation: lightbox-in .2s ease; }
 .lightbox__figure { display: grid; place-items: center; gap: .75rem; width: 100%; height: 100%; margin: 0; padding: 4.5rem clamp(1rem, 6vw, 6rem) 3.5rem; box-sizing: border-box; }
 .lightbox__img { max-width: 100%; max-height: calc(100dvh - 9rem); width: auto; height: auto; object-fit: contain; border-radius: var(--wp--custom--radius--small); box-shadow: 0 20px 60px rgb(0 0 0 / .5); transition: opacity .2s ease; }
 .lightbox.is-loading .lightbox__img { opacity: .35; }
-.lightbox__caption { font-size: var(--wp--preset--font-size--small); text-align: center; color: rgb(255 255 255 / .85); }
+.lightbox__caption { font-size: var(--wp--preset--font-size--small); text-align: center; color: #fff; padding: .3rem .8rem; border-radius: var(--wp--custom--radius--small); background: rgb(0 0 0 / .6); }
 .lightbox__caption:empty { display: none; }
-.lightbox__count { position: absolute; top: 1.25rem; left: 50%; translate: -50% 0; margin: 0; font-size: var(--wp--preset--font-size--small); font-weight: 600; letter-spacing: .05em; color: rgb(255 255 255 / .8); }
-.lightbox__btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .12); color: #fff; font-size: 1.4rem; cursor: pointer; transition: background .2s ease; }
+.lightbox__count { position: absolute; top: 1.25rem; left: 50%; translate: -50% 0; margin: 0; font-size: var(--wp--preset--font-size--small); font-weight: 600; letter-spacing: .05em; color: #fff; padding: .3rem .8rem; border-radius: var(--wp--custom--radius--pill); background: rgb(0 0 0 / .6); }
+.lightbox__btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(0 0 0 / .6); color: #fff; font-size: 1.4rem; cursor: pointer; transition: background .2s ease; }
 .lightbox__btn:hover { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--dark); }
 .lightbox__btn:focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 .lightbox__close { top: 1rem; right: 1rem; }
