@@ -9,7 +9,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'editor-styles' );
 	add_theme_support( 'responsive-embeds' );
 	remove_theme_support( 'core-block-patterns' );
-	add_editor_style( 'style.css' );
+	add_editor_style( 'assets/theme.css' );
 } );
 
 // Phosphor icons (served by the alsby-phosphor-icons mu-plugin) in the block editor as well.
@@ -23,4 +23,14 @@ add_action( 'enqueue_block_assets', function () {
 	foreach ( $w as $name => list( , $dir ) ) {
 		wp_enqueue_style( "alsby-$name-editor", "$base/$dir/style.css", array(), ALSBY_PHOSPHOR_VER );
 	}
+} );
+
+// Theme stylesheet on the front end.
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'alsby', get_theme_file_uri( 'assets/theme.css' ), array(), wp_get_theme()->get( 'Version' ) );
+} );
+
+// Anchor for the footer's "Til toppen" link.
+add_action( 'wp_body_open', function () {
+	echo '<span id="top"></span>';
 } );

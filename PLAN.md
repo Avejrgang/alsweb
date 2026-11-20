@@ -49,7 +49,7 @@ Efter hver fase: én skærmbillede-runde (desktop + mobil) og en kort status her
 ## Status
 
 - [x] Fase 0 – Fundament (20/11): git, tema-skelet `theme/alsby` (linket ind i LocalWP, ikke aktiveret), `theme.json` med ny palet + DM Sans (lokal, variabel) + skala, Phosphor i editoren, hastighed målt (`docs/performance-baseline.md`)
-- [ ] Fase 1 – Rammen
+- [x] Fase 1 – Rammen (20/11): sticky header (ordmærke "Als By.", menu fra wp_navigation 4182, orange Billetsalg-knap, mørkegrøn mobilmenu), mørkegrøn footer, skabeloner (side, nyhed, nyhedsoversigt, arkiv, søgning, 404). Temaet er aktiveret lokalt. NB: LocalWP skal have adgang til Skrivebordet (macOS), ellers hænger PHP.
 - [ ] Fase 2 – Forsiden
 - [ ] Fase 3a – Simple sider
 - [ ] Fase 3b – Tunge sider
