@@ -128,3 +128,33 @@ add_action( 'wp_footer', function () {
 	}
 	echo '<button type="button" class="header-switch"><i class="ph-bold ph-swap" aria-hidden="true"></i><span>Header:</span> <strong class="header-switch__label">Video</strong></button>';
 } );
+
+/**
+ * Logo: replace the site title (header and footer) with the inline Als By SVG logo.
+ * Inline so CSS can recolour it: white/orange on dark backgrounds, dark green on white.
+ */
+add_filter( 'render_block_core/site-title', function ( $html, $block ) {
+	$svg = file_get_contents( get_theme_file_path( 'assets/alsby-logo.svg' ) );
+	if ( ! $svg ) {
+		return $html;
+	}
+	$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+	return sprintf(
+		'<div class="wp-block-site-title %s"><a href="%s" rel="home" class="alsby-logo-link">%s</a></div>',
+		esc_attr( $class ),
+		esc_url( home_url( '/' ) ),
+		$svg
+	);
+}, 10, 2 );
+
+/**
+ * Favicon: theme SVG icon with PNG fallbacks. Replaces the old Site Icon (ID 613) output
+ * without deleting it from the media library.
+ */
+remove_action( 'wp_head', 'wp_site_icon', 99 );
+add_action( 'wp_head', function () {
+	$v = wp_get_theme()->get( 'Version' );
+	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon.svg' ) . '?v=' . $v ) );
+	printf( '<link rel="icon" href="%s" type="image/png" sizes="32x32">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon-32.png' ) . '?v=' . $v ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/apple-touch-icon.png' ) . '?v=' . $v ) );
+}, 99 );

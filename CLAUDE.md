@@ -132,3 +132,8 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
 - **Header-skifter** (20/11): forsiden har to toppe – video (`AlsbyHeader_WEB.mp4/.webm` i mediebiblioteket, autoplay +
   muted + loop, pauseknap) og klassisk. Knap nederst til venstre skifter (gemmes i `localStorage`, standard = video).
   Slås fra med `ALSBY_HEADER_SWITCH` i `functions.php`. Beslut før go live, om knappen skal blive.
+- **Logo + favicon** (20/11): `ALSbyLogo.svg` indsat inline i header og footer (erstatter site-title via filter i
+  `functions.php`; fil `theme/alsby/assets/alsby-logo.svg`, original i `assets/brand/`). Farver styres med CSS-variabler:
+  hvid "ALS" + orange tagline på mørk baggrund/video, mørkegrøn tekst + tagline på hvid header (orange tekst på hvid
+  er forbudt). Favicon: `assets/favicon.svg` (lysegrønt blad på mørkegrøn flade) + PNG-fallbacks; gamle Site Icon (613)
+  vises ikke længere, men er ikke slettet.

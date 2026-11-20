@@ -5,7 +5,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 
 /* Wordmark: "Als By" with an orange full stop */
 .site-brand a { text-decoration: none; }
-.site-brand a::after { content: "."; color: var(--wp--preset--color--accent); }
 
 /* Header */
 .site-header { z-index: 50; border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--dark) 12%, transparent); }
@@ -251,3 +250,16 @@ html[data-header="video"] .fp-hero { display: none; }
 body:has(.wp-block-navigation__responsive-container.is-menu-open) .header-switch { display: none; }
 /* Click-to-open submenus: the parent is a button, style it like the links */
 .site-nav .wp-block-navigation-submenu__toggle { font: inherit; font-weight: 600; }
+
+/* ===== Logo (inline SVG) ===== */
+.alsby-logo-link { display: inline-flex; line-height: 0; }
+.alsby-logo { display: block; width: auto; height: 100%; }
+.alsby-logo__text { fill: var(--logo-text, #fff); transition: fill .25s ease; }
+.alsby-logo__tagline { fill: var(--logo-tagline, #fab200); transition: fill .25s ease; }
+.alsby-logo__leaf { fill: var(--logo-leaf, #d3db76); }
+.site-header .alsby-logo-link { height: clamp(2.6rem, 2.2rem + 1.5vw, 3.5rem); }
+/* On the white header: dark green text and tagline (orange text on white fails contrast) */
+.site-header { --logo-text: var(--wp--preset--color--dark); --logo-tagline: var(--wp--preset--color--dark); }
+.site-header.is-over-video { --logo-text: #fff; --logo-tagline: #fab200; }
+.site-footer .alsby-logo-link, footer .alsby-logo-link { height: clamp(4rem, 3.5rem + 2vw, 5.5rem); }
+@media (prefers-reduced-motion: reduce) { .alsby-logo__text, .alsby-logo__tagline { transition: none; } }

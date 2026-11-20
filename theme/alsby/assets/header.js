@@ -56,6 +56,17 @@
 		});
 	}
 
+	// Firefox can show a black/garbled frame when the native loop wraps around at the very
+	// end of the file. Loop ourselves a moment before the end instead.
+	if (video) {
+		video.loop = false;
+		var wrap = function () {
+			if (video.duration && video.currentTime >= video.duration - 0.25) video.currentTime = 0;
+		};
+		video.addEventListener('timeupdate', wrap);
+		video.addEventListener('ended', function () { video.currentTime = 0; setPlaying(true); });
+	}
+
 	window.addEventListener('scroll', updateOverlay, { passive: true });
 	window.addEventListener('resize', setHeaderHeight);
 	setHeaderHeight();
