@@ -164,3 +164,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .page-card .wp-block-image img { border-radius: var(--wp--custom--radius--small); }
 .page-callout-list { display: grid; gap: .75rem; margin-block: var(--wp--preset--spacing--50); }
 .page-callout-list > .page-callout { margin: 0 !important; }
+
+/* Forms (Contact Form 7 and search) */
+.page-form { margin-block: var(--wp--preset--spacing--50); padding: var(--wp--preset--spacing--50); border-radius: var(--wp--custom--radius--large); background: color-mix(in srgb, var(--wp--preset--color--light) 28%, var(--wp--preset--color--base)); }
+.page-form > * { margin-block: 0 var(--wp--preset--spacing--30); }
+.wpcf7-form p { margin: 0 0 1.1rem; font-weight: 600; }
+.wpcf7-form br { display: none; }
+.wpcf7-form-control-wrap { display: block; margin-top: .4rem; }
+.wpcf7-form input:not([type=submit]):not([type=checkbox]):not([type=radio]), .wpcf7-form textarea { width: 100%; box-sizing: border-box; padding: .8rem 1rem; font: inherit; font-weight: 400; color: var(--wp--preset--color--dark); background: var(--wp--preset--color--base); border: 1px solid color-mix(in srgb, var(--wp--preset--color--dark) 35%, transparent); border-radius: var(--wp--custom--radius--small); }
+.wpcf7-form textarea { min-height: 9rem; resize: vertical; }
+.wpcf7-form input:focus, .wpcf7-form textarea:focus { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 1px; border-color: var(--wp--preset--color--dark); }
+.wpcf7-form .wpcf7-submit { padding: .75em 1.75em; font: inherit; font-weight: 700; color: var(--wp--preset--color--dark); background: var(--wp--preset--color--accent); border: 0; border-radius: var(--wp--custom--radius--pill); cursor: pointer; }
+.wpcf7-form .wpcf7-submit:hover { background: var(--wp--preset--color--dark); color: var(--wp--preset--color--light); }
+.wpcf7-not-valid-tip { margin-top: .3rem; font-size: var(--wp--preset--font-size--small); color: #9b1c1c; }
+.wpcf7-response-output { margin: 1rem 0 0 !important; padding: .8rem 1rem !important; border-radius: var(--wp--custom--radius--small); }
+
+.page-mapwrap { margin-block: var(--wp--preset--spacing--50); }
+.page-mapwrap > * { margin-block: 0 var(--wp--preset--spacing--30); }
+.page-map { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--wp--custom--radius--medium); }
+.page-gallery img { border-radius: var(--wp--custom--radius--small); }
+.page-section .wp-block-embed { margin-block: var(--wp--preset--spacing--40); }
