@@ -253,6 +253,8 @@ body:has(.wp-block-navigation__responsive-container.is-menu-open) .header-switch
 .alsby-logo__text { fill: var(--logo-text, #fff); transition: fill .25s ease; }
 .alsby-logo__tagline { fill: var(--logo-tagline, #fab200); transition: fill .25s ease; }
 .alsby-logo__leaf { fill: var(--logo-leaf, #d3db76); }
+.alsby-logo__badge { fill: #d7dd79; }
+.alsby-logo__mark { fill: #343e1e; }
 .site-header .alsby-logo-link { height: clamp(1.5rem, 1.3rem + .75vw, 1.95rem); }
 /* On the white header: dark green text and tagline (orange text on white fails contrast) */
 .site-header { --logo-text: var(--wp--preset--color--dark); --logo-tagline: var(--wp--preset--color--dark); }
