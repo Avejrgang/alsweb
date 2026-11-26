@@ -136,4 +136,5 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
   (erstatter site-title via filter i `functions.php`; fil `theme/alsby/assets/alsby-logo.svg`, viewBox beskåret til
   indholdet så det flugter med tekst; originaler i `assets/brand/`). "ALS" er hvid på mørk baggrund/video og mørkegrøn
   på hvid header (CSS-variabel `--logo-text`); kvadratet (`#d7dd79`) og ankeret (`#343e1e`) har faste farver.
+  Nye versioner: `python3 -I tools/build_logo.py`, beskær derefter viewBox og lav PNG-favicons igen.
   Favicon: `assets/favicon.svg` (= ALSbyFAV_V2) + PNG-fallbacks; gamle Site Icon (613) vises ikke, men er ikke slettet.
