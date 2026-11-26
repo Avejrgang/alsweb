@@ -125,7 +125,9 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
 - **Ingen farvede kantstriber på kort/bokse** (20/11, brugerens ønske): ingen `border-top`/`border-left` i
   farve som pynt øverst eller i siden af kort, kasser eller fliser. Kort afgrænses med neutral kant eller flade.
 - **Links uden understregning** (26/11, brugerens ønske): ingen `text-decoration` på links. Hover i dropdown-menuen
-  og i footeren = gul (`accent`) tekst; i footeren også fed. (Gul tekst kun på mørkegrøn baggrund.)
+  og i footeren = gul (`accent`) tekst; i footeren også fed. Topmenuens punkter + pil bliver også gule ved hover –
+  også på den hvide header (brugerens bevidste undtagelse fra kontrastreglen, kun hover). Pile: mørkegrønne på hvid
+  header, lysegrønne over videoen.
 - **Indbyggertal** (20/11): hentes fra Danmarks Statistik, tabel BY1, Als = `84610626`, via shortcode
   `[alsby_population]` (+ `part="year"`) i temaets `functions.php`. Skriv aldrig tallet ind i hånden.
 - Nyt design i eget blok-tema `alsby` (se `PLAN.md`). Elementor udfases; rør ikke Elementor-kittets farver.

@@ -288,9 +288,19 @@ html.lightbox-open { overflow: hidden; }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } .lightbox-trigger, .lightbox__img { transition: none; } }
 /* Dropdown chevrons in the main menu: light green */
-.site-nav .wp-block-navigation__submenu-icon,
+/* Chevrons: dark green on the white header, light green over the video */
+.site-nav .wp-block-navigation__submenu-icon { color: var(--wp--preset--color--dark) !important; }
 .site-header.is-over-video .site-nav .wp-block-navigation__submenu-icon { color: var(--wp--preset--color--light) !important; }
+/* Top-level hover: text and chevron turn yellow (white header and video alike) */
+.site-header .site-nav .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content,
+.site-header .site-nav .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation__submenu-icon,
+.site-header .site-nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:focus-visible { color: var(--wp--preset--color--accent) !important; }
+.site-nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content,
+.site-nav .wp-block-navigation__submenu-icon { transition: color .15s ease; }
 .site-nav .wp-block-navigation__submenu-icon svg { stroke: currentColor; }
 /* No underlines on links anywhere (20/11 decision); the footer brightens instead */
 .site-footer__links a, .site-footer__bottom a { transition: color .15s ease; }
 .wp-block-post-content a, .fp-links a { text-decoration: none; }
+.site-header.is-over-video .site-nav .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content,
+.site-header.is-over-video .site-nav .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content,
+.site-header.is-over-video .site-nav .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-submenu__toggle { color: var(--wp--preset--color--accent) !important; }
