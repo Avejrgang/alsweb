@@ -13,7 +13,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .site-nav .current-menu-item > .wp-block-navigation-item__content { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
 .site-nav .wp-block-navigation__submenu-container { border: 0 !important; border-radius: var(--wp--custom--radius--medium); padding: 0.5rem !important; box-shadow: 0 12px 32px color-mix(in srgb, var(--wp--preset--color--dark) 18%, transparent); min-width: 14rem !important; }
 .site-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content { padding: 0.5rem 0.75rem; border-radius: var(--wp--custom--radius--small); }
-.site-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover { background: var(--wp--preset--color--light); text-decoration: none; }
+.site-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover, .site-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content:focus-visible { background: transparent; color: var(--wp--preset--color--accent) !important; text-decoration: none; }
 .site-header__cta .wp-block-button__link { display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; }
 @media (max-width: 599px) { .site-header__cta .wp-block-button__link { padding: 0.55em 0.9em !important; font-size: 0.9375rem; } }
 
@@ -29,7 +29,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .site-footer__links { list-style: none; padding: 0; margin-top: 0; }
 .site-footer__links li { margin-block: 0.45rem; }
 .site-footer__links a, .site-footer__bottom a { text-decoration: none; }
-.site-footer__links a:hover, .site-footer__bottom a:hover { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.site-footer__links a:hover, .site-footer__bottom a:hover, .site-footer__links a:focus-visible { color: var(--wp--preset--color--accent) !important; font-weight: 700; text-decoration: none; }
 .site-footer__social a { display: inline-flex; align-items: center; gap: 0.5em; }
 .site-footer__social i { font-size: 1.25em; color: var(--wp--preset--color--light); }
 .site-footer__bottom { border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--light) 30%, transparent); }
@@ -43,7 +43,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .news-card__date, .eyebrow { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .news-card__date::before, .eyebrow::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.5em; border-radius: 50%; background: var(--wp--preset--color--accent); vertical-align: 0.05em; }
 .news-card .wp-block-post-title a { text-decoration: none; }
-.news-card .wp-block-post-title a:hover { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 3px; }
+.news-card .wp-block-post-title a:hover { text-decoration: none; }
 .news-card .wp-block-post-featured-image img { transition: transform .3s ease; }
 .news-card .wp-block-post-featured-image { overflow: hidden; }
 .news-card:hover .wp-block-post-featured-image img { transform: scale(1.03); }
@@ -87,7 +87,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 
 .fp-more { margin: 0; font-weight: 700; }
 .fp-more a { text-decoration: none; display: inline-flex; align-items: center; gap: .4em; }
-.fp-more a:hover { text-decoration: underline; text-decoration-color: var(--wp--preset--color--accent); text-decoration-thickness: 3px; text-underline-offset: .2em; }
+.fp-more a:hover { text-decoration: none; }
 
 .eyebrow--dark::before { background: var(--wp--preset--color--dark); }
 
@@ -290,3 +290,6 @@ html.lightbox-open { overflow: hidden; }
 .site-nav .wp-block-navigation__submenu-icon,
 .site-header.is-over-video .site-nav .wp-block-navigation__submenu-icon { color: var(--wp--preset--color--light) !important; }
 .site-nav .wp-block-navigation__submenu-icon svg { stroke: currentColor; }
+/* No underlines on links anywhere (20/11 decision); the footer brightens instead */
+.site-footer__links a, .site-footer__bottom a { transition: color .15s ease; }
+.wp-block-post-content a, .fp-links a { text-decoration: none; }
