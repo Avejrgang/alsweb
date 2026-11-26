@@ -286,3 +286,7 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 600px) { .lightbox__prev, .lightbox__next { top: auto; bottom: 1rem; translate: none; } .lightbox__figure { padding-inline: .75rem; padding-bottom: 5rem; } }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } .lightbox-trigger, .lightbox__img { transition: none; } }
+/* Dropdown chevrons in the main menu: light green */
+.site-nav .wp-block-navigation__submenu-icon,
+.site-header.is-over-video .site-nav .wp-block-navigation__submenu-icon { color: var(--wp--preset--color--light) !important; }
+.site-nav .wp-block-navigation__submenu-icon svg { stroke: currentColor; }
