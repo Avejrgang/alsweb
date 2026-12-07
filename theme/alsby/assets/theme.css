@@ -389,3 +389,4 @@ html.lightbox-open { overflow: hidden; }
 .page-card .wp-block-image, .page-card .wp-block-image img { width: 100%; }
 .page-id-293 .page-callout .fp-more { font-size: var(--wp--preset--font-size--large); }
 .page-id-293 .page-callout .fp-more i { font-size: 1.1em; }
+.intro-centered .page-lead + .wp-block-buttons { justify-content: center; }
