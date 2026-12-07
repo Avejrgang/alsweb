@@ -101,7 +101,7 @@ pages[(759, 'overnatning')] = [
     card_grid([
         card([icon_par('ph-bed'), heading('Als Kro', 2, 'x-large')] + kro + [more_link('Als Kro', 'https://www.alskro.dk/', True)]),
         card([icon_par('ph-tent'), heading('Als Havbakker Camping', 2, 'x-large')] + camp),
-    ], min_width='22rem'),
+    ], min_width='22rem', align='wide'),
 ]
 
 # ---- Nyttig Info (307) ----
