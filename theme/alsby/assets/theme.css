@@ -405,3 +405,10 @@ html.lightbox-open { overflow: hidden; }
 .page-org--plain { justify-content: center; text-align: center; }
 .page-org--plain .page-org__text { align-items: center; }
 .page-org--plain .page-org__text h2 { font-size: var(--wp--preset--font-size--x-large) !important; }
+
+/* ===== AED map (Nyttig info) ===== */
+.aed-map { height: 320px; margin-block: 1rem; border-radius: var(--wp--custom--radius--medium); overflow: hidden; z-index: 0; font-family: inherit; }
+.aed-marker span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: var(--wp--preset--color--dark); border: 3px solid var(--wp--preset--color--base); box-shadow: 0 3px 10px rgb(0 0 0 / .3); }
+.aed-marker i { rotate: 45deg; color: var(--wp--preset--color--accent); font-size: 18px; }
+.aed-map .leaflet-popup-content { font-family: inherit; font-size: var(--wp--preset--font-size--small); }
+.aed-map .leaflet-popup-content strong { font-size: var(--wp--preset--font-size--medium); }

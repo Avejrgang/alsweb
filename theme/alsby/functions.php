@@ -174,3 +174,15 @@ add_filter( 'body_class', function ( $classes ) {
 	}
 	return $classes;
 } );
+
+// AED map (Leaflet, self-hosted) on pages that contain .aed-map – currently Nyttig info (307).
+add_action( 'wp_enqueue_scripts', function () {
+	$post = get_post();
+	if ( ! is_singular() || ! $post || false === strpos( $post->post_content, 'aed-map' ) ) {
+		return;
+	}
+	$v = wp_get_theme()->get( 'Version' );
+	wp_enqueue_style( 'leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
+	wp_enqueue_script( 'leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', array( 'in_footer' => true ) );
+	wp_enqueue_script( 'alsby-aed-map', get_theme_file_uri( 'assets/aed-map.js' ), array( 'leaflet' ), $v, array( 'in_footer' => true ) );
+} );

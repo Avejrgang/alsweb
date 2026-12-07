@@ -113,6 +113,18 @@ for title, body in acc:
     if title.startswith('ALARM'):
         continue
     blocks = html_to_blocks(body)
+    if title == 'Hjertestarter i Als':
+        # Map with the three AED locations (coordinates from OpenStreetMap, 26/11).
+        aeds = [
+            {'name': 'Als Hallen', 'addr': 'Vikingvej 6, Als', 'lat': 56.756087, 'lng': 10.286687},
+            {'name': 'Købmanden (MENY)', 'addr': 'Hadsundvej 1, Als', 'lat': 56.754453, 'lng': 10.289202},
+            {'name': 'Slagteren', 'addr': 'Als Slagteren', 'lat': 56.754794, 'lng': 10.285282},
+        ]
+        import html as _h
+        mapdiv = raw_html('<div class="aed-map" role="region" aria-label="Kort over hjertestartere i Als" data-markers="%s"></div>'
+                          % _h.escape(json.dumps(aeds, ensure_ascii=False), quote=True))
+        at = next((i for i, b in enumerate(blocks) if b.startswith('<!-- wp:list')), 0) + 1
+        blocks = blocks[:at] + [mapdiv] + blocks[at:]
     icon = icons.get(title, 'ph-info')
     items.append(details('<i class="ph %s" aria-hidden="true"></i> %s' % (icon, title), blocks, cls='page-details'))
 pages[(307, 'nyttig-info')] = [
