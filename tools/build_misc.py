@@ -18,7 +18,7 @@ with open(os.path.join(BACKUP, '2000-post_content.html')) as f:
 
 pages = {}
 pages[(2000, 'billetsalg')] = [
-    paragraph('Køb billetter til Als By Events her. Betalingen foregår sikkert via Conventus.', size='large', cls='page-lead'),
+    paragraph('Køb billetter til Als By Events her. Betalingen foregår <br>sikkert via Conventus.', size='large', cls='page-lead'),
     group([image(3714, '/wp-content/uploads/2023/02/alsSE.png', 'Als Sport og Event logo', cls='page-org__logo', size='medium'),
            group([paragraph('Arrangør', size='small'), heading('Als Sport og Event', 2, 'large'),
                   paragraph('Vikingvej 6 · 9560 Hadsund')], layout={'type': 'flex', 'orientation': 'vertical'}, cls='page-org__text')],
