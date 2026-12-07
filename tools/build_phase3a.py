@@ -86,11 +86,11 @@ pages[(1056, 'kalender')] = [
 
 # ---- Vandrestier i Als (1790) ----
 pages[(1790, 'vandrestier-i-als')] = [
-    lead('To afmærkede ruter gennem byen, ud langs kysten og <br>op i bakkerne. Se kortet, eller hent den udskriftsvenlige udgave <br>med på turen.'),
-    buttons([('<i class="ph-bold ph-file-pdf" aria-hidden="true"></i> Hent kortet som PDF', '/wp-content/uploads/2021/03/vandrestier.pdf', None)]),
+    lead('To afmærkede ruter gennem byen, ud langs kysten og op i bakkerne. <br>Se kortet, eller hent den udskriftsvenlige udgave med på turen.'),
     image(1797, '/wp-content/uploads/2019/08/vandrestier.jpg', 'Kort over vandrestierne i Als med en rød og en blå rute', cls='page-figure', size='full', link='/wp-content/uploads/2019/08/vandrestier.jpg'),
+    buttons([('<i class="ph-bold ph-file-pdf" aria-hidden="true"></i> Hent kortet som PDF', '/wp-content/uploads/2021/03/vandrestier.pdf', None)]),
 ]
-pages[(1790, 'vandrestier-i-als')][2] = pages[(1790, 'vandrestier-i-als')][2].replace('"sizeSlug":"full"', '"sizeSlug":"full","align":"wide"').replace('class="wp-block-image size-full', 'class="wp-block-image alignwide size-full')
+pages[(1790, 'vandrestier-i-als')][1] = pages[(1790, 'vandrestier-i-als')][1].replace('"sizeSlug":"full"', '"sizeSlug":"full","align":"wide"').replace('class="wp-block-image size-full', 'class="wp-block-image alignwide size-full')
 
 # ---- Overnatning (759) ----
 ov = dict(tabs(759))

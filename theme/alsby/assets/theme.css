@@ -392,3 +392,7 @@ html.lightbox-open { overflow: hidden; }
 .intro-centered .page-lead + .wp-block-buttons { justify-content: center; }
 /* Vandrestier: crop the title band off the top of the map (file untouched) */
 .page-id-1790 .page-figure img { aspect-ratio: 1440 / 830; object-fit: cover; object-position: center bottom; }
+/* Vandrestier: two-line intro (wider measure) and the PDF button centred below the map */
+.page-id-1790 .page-lead { max-width: 64rem !important; }
+.page-id-1790 .page-figure + .wp-block-buttons { justify-content: center; margin-top: var(--wp--preset--spacing--40); }
+@media (max-width: 781px) { .page-id-1790 .page-lead br { display: none; } }
