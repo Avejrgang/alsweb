@@ -401,3 +401,6 @@ html.lightbox-open { overflow: hidden; }
 /* Kontakt: address box centred */
 .page-id-73 .page-callout { justify-content: center; }
 .page-id-73 .page-callout__text { flex: 0 1 auto; }
+/* Kontakt: same box as the organiser box, without logo, centred */
+.page-org--plain { justify-content: center; text-align: center; }
+.page-org--plain .page-org__text { align-items: center; }

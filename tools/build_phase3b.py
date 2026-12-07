@@ -74,11 +74,10 @@ pages[(73, 'kontakt')] = [
     group([heading('Find vej', 2, 'x-large'), raw_html(osm),
            more_link('Åbn kortet i fuld størrelse', 'https://www.openstreetmap.org/?mlat=56.7556&amp;mlon=10.2943#map=15/56.7556/10.2943', True)],
           cls='page-mapwrap'),
-    group([icon_par('ph-map-pin'),
-           group([heading('Als Sport og Event', 2, 'large'),
-                  paragraph('v/Jan Gerts · Vikingvej 6 · 9560 Hadsund<br>CVR 39238837', size='small')],
-                 layout={'type': 'flex', 'orientation': 'vertical'}, cls='page-callout__text')],
-          cls='page-callout', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'}),
+    group([group([paragraph('alsby.dk drives af', size='small'), heading('Als Sport og Event', 2, 'large'),
+                  paragraph('v/Jan Gerts · Vikingvej 6 · 9560 Hadsund<br>CVR 39238837')],
+                 layout={'type': 'flex', 'orientation': 'vertical'}, cls='page-org__text')],
+          cls='page-org page-org--plain', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'}),
 ]
 
 # Population comes live from Statistics Denmark (shortcode in the theme).
