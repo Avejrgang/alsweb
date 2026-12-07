@@ -312,3 +312,17 @@ html.lightbox-open { overflow: hidden; }
 .fp-links li:last-child a { font-weight: 700; }
 @media (max-width: 600px) { .lightbox__img { height: calc(100dvh - 10rem); } }
 .lightbox__figure:has(.lightbox__caption:not(:empty)) .lightbox__img { height: calc(100dvh - 10rem); }
+
+/* "Det sker" pages: centred headline and intro text */
+.section-det-sker .page-title,
+.section-det-sker .page-lead,
+.section-det-sker .page-lead + p,
+.section-det-sker .site-main > h1.wp-block-heading,
+.section-det-sker .site-main > h1.wp-block-heading + p { text-align: center; }
+
+/* Pagination: bold numbers, current page in a yellow pill */
+.wp-block-query-pagination-numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+.wp-block-query-pagination-numbers .page-numbers { display: inline-grid; place-items: center; min-width: 2.5rem; height: 2.5rem; padding: 0 .6rem; margin: 0; border-radius: var(--wp--custom--radius--pill); font-weight: 700; text-decoration: none; transition: background-color .15s ease; }
+.wp-block-query-pagination-numbers a.page-numbers:hover { background: color-mix(in srgb, var(--wp--preset--color--light) 45%, var(--wp--preset--color--base)); }
+.wp-block-query-pagination-numbers .page-numbers.current { background: var(--wp--preset--color--accent); color: var(--wp--preset--color--dark); }
+.wp-block-query-pagination-numbers .page-numbers.dots { min-width: auto; padding: 0; }

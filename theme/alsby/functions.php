@@ -166,3 +166,11 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'alsby-lightbox', get_theme_file_uri( 'assets/lightbox.js' ), array(), wp_get_theme()->get( 'Version' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 } );
+
+// Pages under "Det sker" in the menu (Kalender, Aviser, Nyheder) share a centred intro.
+add_filter( 'body_class', function ( $classes ) {
+	if ( is_home() || is_page( array( 1056, 807, 56 ) ) ) {
+		$classes[] = 'section-det-sker';
+	}
+	return $classes;
+} );
