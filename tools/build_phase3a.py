@@ -130,7 +130,7 @@ inst = tabs(297)
 inst_icons = {'Havbakkeskolen': 'ph-graduation-cap', 'SFO': 'ph-puzzle-piece', 'Børnehaven Kriblebo': 'ph-baby',
               'Dagplejen Baghaven': 'ph-house-line', 'Pasningstilbud Kommunen': 'ph-hand-heart',
               'Plejecentret Teglgården': 'ph-heart', 'Als Bibliotek': 'ph-books', 'Als Kirke': 'ph-church'}
-cards = []
+sections = []
 for title, body in inst:
     if title == 'Børnehaven Kriblebo':
         blocks = [paragraph('Korsbakken 9, Als<br>9560 Hadsund'), paragraph('Telefon: <a href="tel:+4597114120">97 11 41 20</a>'),
@@ -138,11 +138,12 @@ for title, body in inst:
     else:
         blocks = drop_first_if_title(html_to_blocks(body), title)
         blocks = [b for b in blocks if not re.search(r'<p>\s*-\s*</p>', b)]
-    cards.append(card([icon_par(inst_icons.get(title, 'ph-buildings')), heading(title, 2, 'large')] + blocks))
+    sections.append(group([heading(title, 2, 'x-large', anchor=slugify(title))] + blocks, cls='page-section', tag='section'))
+inst_chips = ' '.join('<a href="#%s">%s</a>' % (slugify(t), t) for t, _ in inst)
 pages[(297, 'institutioner')] = [
     lead('Skole, pasning, pleje, bibliotek og kirke i Als.'),
-    card_grid(cards, min_width='20rem', align='wide'),
-]
+    paragraph(inst_chips, cls='page-chips'),
+] + sections
 
 # ---- Oplevelser (299) ----
 op = tabs(299)
