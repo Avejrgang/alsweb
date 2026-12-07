@@ -390,3 +390,5 @@ html.lightbox-open { overflow: hidden; }
 .page-id-293 .page-callout .fp-more { font-size: var(--wp--preset--font-size--large); }
 .page-id-293 .page-callout .fp-more i { font-size: 1.1em; }
 .intro-centered .page-lead + .wp-block-buttons { justify-content: center; }
+/* Vandrestier: crop the title band off the top of the map (file untouched) */
+.page-id-1790 .page-figure img { aspect-ratio: 1440 / 830; object-fit: cover; object-position: center bottom; }
