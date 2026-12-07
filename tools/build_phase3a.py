@@ -123,6 +123,7 @@ for title, body in acc:
         import html as _h
         mapdiv = raw_html('<div class="aed-map" role="region" aria-label="Kort over hjertestartere i Als" data-markers="%s"></div>'
                           % _h.escape(json.dumps(aeds, ensure_ascii=False), quote=True))
+        blocks = [b for b in blocks if not b.startswith('<!-- wp:image')]  # photo removed 26/11
         at = next((i for i, b in enumerate(blocks) if b.startswith('<!-- wp:list')), 0) + 1
         blocks = blocks[:at] + [mapdiv] + blocks[at:]
     icon = icons.get(title, 'ph-info')
