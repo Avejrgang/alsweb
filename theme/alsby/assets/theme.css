@@ -387,3 +387,5 @@ html.lightbox-open { overflow: hidden; }
 }
 .page-callout__text > h2 + p, .page-callout__text > :is(h2,h3) + * { margin-top: 0 !important; }
 .page-card .wp-block-image, .page-card .wp-block-image img { width: 100%; }
+.page-id-293 .page-callout .fp-more { font-size: var(--wp--preset--font-size--large); }
+.page-id-293 .page-callout .fp-more i { font-size: 1.1em; }
