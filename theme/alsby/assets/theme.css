@@ -412,3 +412,11 @@ html.lightbox-open { overflow: hidden; }
 .aed-marker i { rotate: 45deg; color: var(--wp--preset--color--accent); font-size: 18px; }
 .aed-map .leaflet-popup-content { font-family: inherit; font-size: var(--wp--preset--font-size--small); }
 .aed-map .leaflet-popup-content strong { font-size: var(--wp--preset--font-size--medium); }
+
+/* Footer credit */
+.site-credit a { display: inline-flex; align-items: center; gap: .5rem; }
+.site-credit__logo { width: 1.35rem; height: 1.35rem; flex: none; transition: transform .2s ease; }
+.site-credit a:hover .site-credit__logo { transform: rotate(-12deg); }
+@media (prefers-reduced-motion: reduce) { .site-credit__logo { transition: none; } }
+.site-footer__bottom { align-items: center; }
+.site-footer__bottom > p { margin-block: 0; }
