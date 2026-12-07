@@ -265,14 +265,14 @@ body:has(.wp-block-navigation__responsive-container.is-menu-open) .header-switch
 
 /* ===== Lightbox (gallery) ===== */
 .lightbox-trigger { cursor: zoom-in; transition: transform .25s ease, filter .25s ease; }
-.lightbox-trigger:hover { filter: brightness(1.06); }
+.lightbox-trigger:hover { filter: brightness(1.06); outline: 3px solid var(--wp--preset--color--accent); outline-offset: -3px; }
 .lightbox-trigger:focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 3px; }
 html.lightbox-open { overflow: hidden; }
 .lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .9); color: #fff; overflow: hidden; }
 .lightbox::backdrop { background: transparent; }
 .lightbox[open] { display: grid; place-items: center; animation: lightbox-in .2s ease; }
-.lightbox__figure { display: grid; place-items: center; gap: .75rem; width: 100%; height: 100%; margin: 0; padding: 4.5rem clamp(1rem, 6vw, 6rem) 3.5rem; box-sizing: border-box; }
-.lightbox__img { max-width: 100%; max-height: calc(100dvh - 9rem); width: auto; height: auto; object-fit: contain; border-radius: var(--wp--custom--radius--small); box-shadow: 0 20px 60px rgb(0 0 0 / .5); transition: opacity .2s ease; }
+.lightbox__figure { display: grid; place-items: center; gap: .75rem; width: 100%; height: 100%; margin: 0; padding: 4rem clamp(4rem, 5vw, 5.5rem) 2.5rem; box-sizing: border-box; }
+.lightbox__img { width: 100%; height: calc(100dvh - 7.5rem); max-width: 100%; object-fit: contain; transition: opacity .2s ease; }
 .lightbox.is-loading .lightbox__img { opacity: .35; }
 .lightbox__caption { font-size: var(--wp--preset--font-size--small); text-align: center; color: #fff; padding: .3rem .8rem; border-radius: var(--wp--custom--radius--small); background: rgb(0 0 0 / .6); }
 .lightbox__caption:empty { display: none; }
@@ -310,3 +310,5 @@ html.lightbox-open { overflow: hidden; }
 .fp-links a { display: inline-flex; align-items: center; gap: .4em; }
 .fp-links a i { font-size: .9em; }
 .fp-links li:last-child a { font-weight: 700; }
+@media (max-width: 600px) { .lightbox__img { height: calc(100dvh - 10rem); } }
+.lightbox__figure:has(.lightbox__caption:not(:empty)) .lightbox__img { height: calc(100dvh - 10rem); }
