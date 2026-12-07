@@ -167,9 +167,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 } );
 
-// Pages with a centred headline + intro: Kalender, Aviser, Nyheder, Billetsalg, Overnatning, Institutioner, Foreninger, Vandrestier.
+// Pages with a centred headline + intro: Kalender, Aviser, Nyheder, Billetsalg, Overnatning, Institutioner, Foreninger, Vandrestier, Kontakt.
 add_filter( 'body_class', function ( $classes ) {
-	if ( is_home() || is_page( array( 1056, 807, 56, 2000, 759, 297, 293, 1790 ) ) ) {
+	if ( is_home() || is_page( array( 1056, 807, 56, 2000, 759, 297, 293, 1790, 73 ) ) ) {
 		$classes[] = 'intro-centered';
 	}
 	return $classes;

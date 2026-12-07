@@ -71,14 +71,14 @@ pages[(73, 'kontakt')] = [
            '<!-- wp:shortcode -->\n[contact-form-7 id="4155" title="Kontaktformular"]\n<!-- /wp:shortcode -->',
            paragraph('Vi videregiver ikke dine data til uvedkommende. Læs mere i <a href="/information/om-alsby-dk/">privatlivspolitikken</a>.', size='small')],
           cls='page-form'),
+    group([heading('Find vej', 2, 'x-large'), raw_html(osm),
+           more_link('Åbn kortet i fuld størrelse', 'https://www.openstreetmap.org/?mlat=56.7556&amp;mlon=10.2943#map=15/56.7556/10.2943', True)],
+          cls='page-mapwrap'),
     group([icon_par('ph-map-pin'),
            group([heading('Als Sport og Event', 2, 'large'),
                   paragraph('v/Jan Gerts · Vikingvej 6 · 9560 Hadsund<br>CVR 39238837', size='small')],
                  layout={'type': 'flex', 'orientation': 'vertical'}, cls='page-callout__text')],
           cls='page-callout', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'}),
-    group([heading('Find vej', 2, 'x-large'), raw_html(osm),
-           more_link('Åbn kortet i fuld størrelse', 'https://www.openstreetmap.org/?mlat=56.7556&amp;mlon=10.2943#map=15/56.7556/10.2943', True)],
-          cls='page-mapwrap'),
 ]
 
 # Population comes live from Statistics Denmark (shortcode in the theme).

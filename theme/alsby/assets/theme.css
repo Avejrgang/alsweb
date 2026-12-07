@@ -398,3 +398,6 @@ html.lightbox-open { overflow: hidden; }
 @media (max-width: 781px) { .page-id-1790 .page-lead br { display: none; } }
 .wp-block-post-content > * + h2.wp-block-heading { margin-top: var(--wp--preset--spacing--50); }
 .wp-block-post-content > * + .page-org { margin-top: var(--wp--preset--spacing--50) !important; }
+/* Kontakt: address box centred */
+.page-id-73 .page-callout { justify-content: center; }
+.page-id-73 .page-callout__text { flex: 0 1 auto; }
