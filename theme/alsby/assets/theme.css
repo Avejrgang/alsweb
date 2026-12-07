@@ -357,8 +357,8 @@ html.lightbox-open { overflow: hidden; }
 .fp-shortcut { align-content: center; row-gap: .15rem; }
 /* Billetsalg: organiser box centred */
 .page-id-2000 .page-org { justify-content: center; align-items: center !important; }
-.page-id-759 .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-@media (max-width: 781px) { .page-id-759 .page-cards { grid-template-columns: 1fr !important; } }
+.page-id-759 .page-cards, .page-id-297 .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width: 781px) { .page-id-759 .page-cards, .page-id-297 .page-cards { grid-template-columns: 1fr !important; } }
 /* Overnatning: larger card link text and arrow */
-.page-id-759 .page-card .fp-more { font-size: var(--wp--preset--font-size--large); }
-.page-id-759 .page-card .fp-more i { font-size: 1.1em; }
+.page-id-759 .page-card .fp-more, .page-id-297 .page-card .fp-more { font-size: var(--wp--preset--font-size--large); }
+.page-id-759 .page-card .fp-more i, .page-id-297 .page-card .fp-more i { font-size: 1.1em; }

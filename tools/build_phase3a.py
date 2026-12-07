@@ -141,7 +141,7 @@ for title, body in inst:
     cards.append(card([icon_par(inst_icons.get(title, 'ph-buildings')), heading(title, 2, 'large')] + blocks))
 pages[(297, 'institutioner')] = [
     lead('Skole, pasning, pleje, bibliotek og kirke i Als.'),
-    card_grid(cards, min_width='20rem'),
+    card_grid(cards, min_width='20rem', align='wide'),
 ]
 
 # ---- Oplevelser (299) ----
