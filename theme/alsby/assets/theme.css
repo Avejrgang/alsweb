@@ -309,3 +309,4 @@ html.lightbox-open { overflow: hidden; }
 .fp-more a:hover, .fp-more a:focus-visible, .fp-links a:hover, .fp-links a:focus-visible { color: var(--wp--preset--color--accent) !important; }
 .fp-links a { display: inline-flex; align-items: center; gap: .4em; }
 .fp-links a i { font-size: .9em; }
+.fp-links li:last-child a { font-weight: 700; }
