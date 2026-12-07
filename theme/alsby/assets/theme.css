@@ -354,3 +354,4 @@ html.lightbox-open { overflow: hidden; }
 
 /* Everything in DM Sans – also third-party embeds (Conventus tickets etc.) and form controls */
 .page-embed, .page-embed *, .wpcf7 *, button, input, select, textarea { font-family: inherit !important; }
+.fp-shortcut { align-content: center; row-gap: .15rem; }
