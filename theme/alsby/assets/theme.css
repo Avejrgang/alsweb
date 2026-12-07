@@ -304,3 +304,8 @@ html.lightbox-open { overflow: hidden; }
 .site-header.is-over-video .site-nav .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content,
 .site-header.is-over-video .site-nav .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content,
 .site-header.is-over-video .site-nav .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-submenu__toggle { color: var(--wp--preset--color--accent) !important; }
+/* "Book online", "Læs mere" etc. and the newspaper links: yellow on hover (26/11) */
+.fp-more a, .fp-links a { transition: color .15s ease; }
+.fp-more a:hover, .fp-more a:focus-visible, .fp-links a:hover, .fp-links a:focus-visible { color: var(--wp--preset--color--accent) !important; }
+.fp-links a { display: inline-flex; align-items: center; gap: .4em; }
+.fp-links a i { font-size: .9em; }
