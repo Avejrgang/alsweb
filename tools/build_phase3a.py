@@ -72,7 +72,7 @@ pages[(807, 'aviser')] = [
 # ---- Kalender (1056) ----
 cal_script = next(widgets(load(1056), 'html'))['settings']['html'].strip()
 pages[(1056, 'kalender')] = [
-    lead('Als Bys kalender med arrangementer for borgere, turister og andet godtfolk.'),
+    lead('Als Bys kalender med arrangementer for borgere, <br>turister og andet godtfolk.'),
     paragraph('Har du et arrangement, der skal i kalenderen? <a href="/information/kontakt/">Send det via kontaktformularen</a>.'),
     group([raw_html(cal_script)], cls='page-embed'),
     group([icon_par('ph-soccer-ball'),

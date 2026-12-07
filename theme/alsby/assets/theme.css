@@ -338,3 +338,5 @@ html.lightbox-open { overflow: hidden; }
 .site-main > h1 + p { margin-block-start: .5rem !important; }
 .wp-block-post-content * + :is(h3, h4) { margin-block-start: var(--wp--preset--spacing--40); }
 .page-alarm .wp-block-group, .page-org__text, .page-callout__text { gap: .25rem !important; }
+.page-embed > :first-child, .page-embed table:first-of-type { margin-top: 0 !important; }
+@media (max-width: 600px) { .page-lead br { display: none; } }
