@@ -128,7 +128,7 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
   og i footeren = gul (`accent`) tekst; i footeren også fed. Topmenuens punkter + pil bliver også gule ved hover –
   også på den hvide header (brugerens bevidste undtagelse fra kontrastreglen, kun hover). Pile: mørkegrønne på hvid
   header, lysegrønne over videoen. "Læs mere"-links (`.fp-more`) og avislinks (`.fp-links`, med pil) bliver også
-  gule ved hover (samme undtagelse).
+  gule ved hover (samme undtagelse). Links i brødtekst: **fed** + lille ↗ efter eksterne links (CSS-maske), gule ved hover.
 - **Indbyggertal** (20/11): hentes fra Danmarks Statistik, tabel BY1, Als = `84610626`, via shortcode
   `[alsby_population]` (+ `part="year"`) i temaets `functions.php`. Skriv aldrig tallet ind i hånden.
 - Nyt design i eget blok-tema `alsby` (se `PLAN.md`). Elementor udfases; rør ikke Elementor-kittets farver.
