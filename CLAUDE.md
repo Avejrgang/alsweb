@@ -102,10 +102,10 @@ ikke kørt endnu; spørg brugeren først, da det ændrer sitets indstillinger.
   **Skærmbilleder koster kvote** — tag dem ved vigtige tjekpunkter, ikke efter hver lille ændring.
 
 ## Design-beslutninger
-- **Hovedskrifttype: DM Sans** (18/11, lokalt). Sat i Elementor-kittet (ID 1928, alle 4 globale
-  skrifttyper), Futurio-temaet (brødtekst, sitetitel, undertitel) og "Velkommen" (var Arial).
-  Undtagelse: Amatic SC på "Om Byen" (pynteskrift, ikke ændret). Google Fonts hostes lokalt
-  (`elementor_local_google_fonts`). Backups i `backups/2026-11-18-font/`.
+- **Skrifttype: KUN DM Sans – overalt** (brugerens krav 26/11). Variabel font hostet i temaet
+  (`theme/alsby/assets/fonts/`, sat i `theme.json`). Også tredjepartsmoduler (Conventus-kalender/billetsalg,
+  formularer) tvinges til DM Sans via CSS. Eneste undtagelse: **logoet** (SVG-tegning) – rør det ikke.
+  Phosphor er en ikonfont og tæller ikke. (Amatic SC fra den gamle Om Byen-side er væk med Elementor.)
 - **Ingen Google Fonts fra Googles servere** (GDPR): mu-plugin `alsby-no-google-fonts.php` fjerner alle
   fonts.googleapis/gstatic-stylesheets på frontend (bl.a. Photo Gallerys Open Sans + Ubuntu). Kun lokalt indtil
   videre — kopi i `wordpress/mu-plugins/` til når det skal på live.

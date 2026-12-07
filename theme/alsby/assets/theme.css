@@ -351,3 +351,6 @@ html.lightbox-open { overflow: hidden; }
 .page-id-1056 .page-embed .cvt_bt .cvt_bt tr { transition: background-color .15s ease; }
 .page-id-1056 .page-embed .cvt_bt .cvt_bt tr:hover { background: color-mix(in srgb, var(--wp--preset--color--light) 35%, var(--wp--preset--color--base)); }
 @media (max-width: 600px) { .page-id-1056 .page-embed .cvt_bt, .page-id-1056 .page-embed .cvt_bt * { font-size: var(--wp--preset--font-size--small) !important; } .page-id-1056 .page-embed .cvt_bt .cvt_bt td { padding: .75rem .4rem !important; } }
+
+/* Everything in DM Sans – also third-party embeds (Conventus tickets etc.) and form controls */
+.page-embed, .page-embed *, .wpcf7 *, button, input, select, textarea { font-family: inherit !important; }
