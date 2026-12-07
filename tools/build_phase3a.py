@@ -163,14 +163,14 @@ texts = [w['settings']['editor'] for w in widgets(om, 'text-editor')]
 heads = [w['settings']['title'] for w in widgets(om, 'heading')]
 om_blocks = [
     lead('Alsby.dk er Als Bys fælles hjemmeside.'),
-    group([image(3714, '/wp-content/uploads/2023/02/alsSE.png', 'Als Sport og Event logo', cls='page-org__logo', size='medium'),
+]
+org_box = group([image(3714, '/wp-content/uploads/2023/02/alsSE.png', 'Als Sport og Event logo', cls='page-org__logo', size='medium'),
            group([paragraph('Siden er oprettet af', size='small'), heading('Als Sport og Event', 2, 'large'),
                   paragraph('Vikingvej 6 · 9560 Hadsund<br>CVR 39238837')], layout={'type': 'flex', 'orientation': 'vertical'}, cls='page-org__text')],
-          cls='page-org', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'}),
-]
+          cls='page-org', layout={'type': 'flex', 'flexWrap': 'wrap', 'verticalAlignment': 'center'})
 for h, t in zip(heads, texts[1:]):
     om_blocks += [heading(h, 2, 'x-large')] + html_to_blocks(t)
-pages[(1645, 'om-alsby-dk')] = om_blocks
+pages[(1645, 'om-alsby-dk')] = om_blocks + [org_box]  # organiser box last (26/11)
 
 os.makedirs(OUT, exist_ok=True)
 for (pid, slug), blocks in pages.items():
