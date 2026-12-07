@@ -356,5 +356,4 @@ html.lightbox-open { overflow: hidden; }
 .page-embed, .page-embed *, .wpcf7 *, button, input, select, textarea { font-family: inherit !important; }
 .fp-shortcut { align-content: center; row-gap: .15rem; }
 /* Billetsalg: organiser box centred */
-.page-id-2000 .page-org { flex-direction: column; justify-content: center; align-items: center !important; text-align: center; gap: var(--wp--preset--spacing--30); }
-.page-id-2000 .page-org__text { align-items: center; }
+.page-id-2000 .page-org { justify-content: center; align-items: center !important; }
