@@ -404,3 +404,4 @@ html.lightbox-open { overflow: hidden; }
 /* Kontakt: same box as the organiser box, without logo, centred */
 .page-org--plain { justify-content: center; text-align: center; }
 .page-org--plain .page-org__text { align-items: center; }
+.page-org--plain .page-org__text h2 { font-size: var(--wp--preset--font-size--x-large) !important; }
