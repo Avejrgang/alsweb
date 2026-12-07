@@ -314,11 +314,11 @@ html.lightbox-open { overflow: hidden; }
 .lightbox__figure:has(.lightbox__caption:not(:empty)) .lightbox__img { height: calc(100dvh - 10rem); }
 
 /* "Det sker" pages: centred headline and intro text */
-.section-det-sker .page-title,
-.section-det-sker .page-lead,
-.section-det-sker .page-lead + p,
-.section-det-sker .site-main > h1.wp-block-heading,
-.section-det-sker .site-main > h1.wp-block-heading + p { text-align: center; }
+.intro-centered .page-title,
+.intro-centered .page-lead,
+.intro-centered .page-lead + p,
+.intro-centered .site-main > h1.wp-block-heading,
+.intro-centered .site-main > h1.wp-block-heading + p { text-align: center; }
 
 /* Pagination: bold numbers, current page in a yellow pill */
 .wp-block-query-pagination-numbers { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }

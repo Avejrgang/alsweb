@@ -167,10 +167,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 } );
 
-// Pages under "Det sker" in the menu (Kalender, Aviser, Nyheder) share a centred intro.
+// Pages with a centred headline + intro: Kalender, Aviser, Nyheder, Billetsalg, Overnatning.
 add_filter( 'body_class', function ( $classes ) {
-	if ( is_home() || is_page( array( 1056, 807, 56, 2000 ) ) ) {
-		$classes[] = 'section-det-sker';
+	if ( is_home() || is_page( array( 1056, 807, 56, 2000, 759 ) ) ) {
+		$classes[] = 'intro-centered';
 	}
 	return $classes;
 } );
