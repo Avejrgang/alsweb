@@ -97,7 +97,7 @@ ov = dict(tabs(759))
 kro = drop_first_if_title(html_to_blocks(ov['Als Kro']), 'Als Kro')
 camp = drop_first_if_title(html_to_blocks(ov['Camping']), 'Als Havbakker Camping')
 pages[(759, 'overnatning')] = [
-    lead('Bo midt i byen på den gamle kro, eller tæt på havet på campingpladserne.'),
+    lead('Bo midt i byen på den gamle kro, eller tæt på <br>havet på campingpladserne.'),
     card_grid([
         card([icon_par('ph-bed'), heading('Als Kro', 2, 'x-large')] + kro + [more_link('Als Kro', 'https://www.alskro.dk/', True)]),
         card([icon_par('ph-tent'), heading('Als Havbakker Camping', 2, 'x-large')] + camp),
