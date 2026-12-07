@@ -340,3 +340,14 @@ html.lightbox-open { overflow: hidden; }
 .page-alarm .wp-block-group, .page-org__text, .page-callout__text { gap: .25rem !important; }
 .page-embed > :first-child, .page-embed table:first-of-type { margin-top: 0 !important; }
 @media (max-width: 600px) { .page-lead br { display: none; } }
+
+/* ===== Conventus calendar on Kalender (page 1056): larger, in the site's type ===== */
+.page-id-1056 .page-embed .cvt_bt,
+.page-id-1056 .page-embed .cvt_bt * { font-family: inherit !important; font-size: var(--wp--preset--font-size--medium) !important; line-height: 1.45; color: var(--wp--preset--color--dark) !important; }
+.page-id-1056 .page-embed .cvt_uos { padding: var(--wp--preset--spacing--40) 0 .6rem !important; border-bottom: 2px solid var(--wp--preset--color--dark) !important; }
+.page-id-1056 .page-embed .cvt_uos strong { font-size: var(--wp--preset--font-size--large) !important; font-weight: 700; }
+.page-id-1056 .page-embed .cvt_bt .cvt_bt td { padding: 1rem .75rem !important; vertical-align: middle; }
+.page-id-1056 .page-embed .cvt_bt .cvt_bt td:first-child { font-weight: 700; white-space: nowrap; }
+.page-id-1056 .page-embed .cvt_bt .cvt_bt tr { transition: background-color .15s ease; }
+.page-id-1056 .page-embed .cvt_bt .cvt_bt tr:hover { background: color-mix(in srgb, var(--wp--preset--color--light) 35%, var(--wp--preset--color--base)); }
+@media (max-width: 600px) { .page-id-1056 .page-embed .cvt_bt, .page-id-1056 .page-embed .cvt_bt * { font-size: var(--wp--preset--font-size--small) !important; } .page-id-1056 .page-embed .cvt_bt .cvt_bt td { padding: .75rem .4rem !important; } }
