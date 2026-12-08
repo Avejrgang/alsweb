@@ -153,7 +153,7 @@ add_filter( 'render_block_core/site-title', function ( $html, $block ) {
  */
 remove_action( 'wp_head', 'wp_site_icon', 99 );
 add_action( 'wp_head', function () {
-	$v = wp_get_theme()->get( 'Version' );
+	$v = (string) filemtime( get_theme_file_path( 'assets/favicon.svg' ) );
 	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon.svg' ) . '?v=' . $v ) );
 	printf( '<link rel="icon" href="%s" type="image/png" sizes="32x32">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon-32.png' ) . '?v=' . $v ) );
 	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/apple-touch-icon.png' ) . '?v=' . $v ) );
@@ -181,7 +181,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( ! is_singular() || ! $post || false === strpos( $post->post_content, 'aed-map' ) ) {
 		return;
 	}
-	$v = wp_get_theme()->get( 'Version' );
+	$v = (string) filemtime( get_theme_file_path( 'assets/favicon.svg' ) );
 	wp_enqueue_style( 'leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
 	wp_enqueue_script( 'leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', array( 'in_footer' => true ) );
 	wp_enqueue_script( 'alsby-aed-map', get_theme_file_uri( 'assets/aed-map.js' ), array( 'leaflet' ), $v, array( 'in_footer' => true ) );
