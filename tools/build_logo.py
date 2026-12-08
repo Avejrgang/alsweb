@@ -2,6 +2,8 @@
 
 Run:  python3 -I tools/build_logo.py [logo.svg] [favicon.svg]
 Defaults: Assets/ALSbyLogo_V2.svg and Assets/ALSbyFAV_V2.svg.
+Header logo only:  python3 -I tools/build_logo.py --header Assets/ALSbyLogo_V3.svg
+(writes assets/alsby-logo-header.svg; the favicon is left alone).
 Afterwards crop the logo viewBox to its content (see crop_viewbox) and regenerate the PNGs.
 """
 import os
@@ -11,6 +13,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'theme', 'alsby', 'assets')
+HEADER = len(sys.argv) > 1 and sys.argv[1] == '--header'
+if HEADER:
+    sys.argv.pop(1)
 logo_src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'Assets', 'ALSbyLogo_V2.svg')
 fav_src = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'Assets', 'ALSbyFAV_V2.svg')
 
@@ -41,7 +46,11 @@ logo = re.sub(r'<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="(
               r'<svg class="alsby-logo" xmlns="http://www.w3.org/2000/svg" viewBox="\1" role="img" aria-label="Als By" focusable="false">', logo)
 logo = re.sub(r'>\s+<', '><', logo).strip()
 assert 'class="alsby-logo"' in logo and not re.search(r'class="st\d', logo)
-open(os.path.join(ASSETS, 'alsby-logo.svg'), 'w').write(logo + '\n')
+open(os.path.join(ASSETS, 'alsby-logo-header.svg' if HEADER else 'alsby-logo.svg'), 'w').write(logo + '\n')
+if HEADER:
+    shutil.copy(logo_src, os.path.join(ASSETS, 'brand', os.path.basename(logo_src)))
+    print('header logo written')
+    sys.exit()
 
 # Favicon: inline the fills, crop to the first <rect> (the badge).
 raw = open(fav_src).read()

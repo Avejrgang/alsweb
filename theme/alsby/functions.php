@@ -134,11 +134,13 @@ add_action( 'wp_footer', function () {
  * Inline so CSS can recolour it: white/orange on dark backgrounds, dark green on white.
  */
 add_filter( 'render_block_core/site-title', function ( $html, $block ) {
-	$svg = file_get_contents( get_theme_file_path( 'assets/alsby-logo.svg' ) );
+	$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
+	// Header uses its own version (V3), the footer keeps the main logo.
+	$file = false !== strpos( $class, 'site-brand--header' ) ? 'assets/alsby-logo-header.svg' : 'assets/alsby-logo.svg';
+	$svg  = file_get_contents( get_theme_file_path( $file ) );
 	if ( ! $svg ) {
 		return $html;
 	}
-	$class = isset( $block['attrs']['className'] ) ? $block['attrs']['className'] : '';
 	return sprintf(
 		'<div class="wp-block-site-title %s"><a href="%s" rel="home" class="alsby-logo-link">%s</a></div>',
 		esc_attr( $class ),
