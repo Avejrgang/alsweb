@@ -436,3 +436,9 @@ html.lightbox-open { overflow: hidden; }
 .page-ticket .ticket input.cvt_bt:focus-visible { outline: 3px solid var(--wp--preset--color--dark); outline-offset: 2px; }
 .ticket-empty { max-width: var(--wp--style--global--content-size); margin: var(--wp--preset--spacing--40) auto 0 !important; text-align: center; font-size: var(--wp--preset--font-size--large); }
 @media (prefers-reduced-motion: reduce) { .page-ticket .ticket input.cvt_bt { transition: none; } }
+
+/* Footer bottom bar: bold look on hover without changing the text width, so the wrapped
+   row on phones does not jump (real font-weight 700 is wider). */
+.site-footer__bottom a:hover, .site-footer__bottom a:focus-visible { font-weight: inherit !important; text-shadow: .03em 0 0 currentColor, -.03em 0 0 currentColor; }
+.site-footer__bottom > p { line-height: 1.75rem; }
+.site-credit a { vertical-align: top; height: 1.75rem; }
