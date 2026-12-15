@@ -47,11 +47,11 @@ def sectioned(blocks):
 
 pages = {}
 
-# Om Byen (104): first heading "Byen ved Guldkysten" becomes the lead.
+# Om Byen (104): first heading "Byen ved Guldkysten" (old Elementor page) is dropped; the lead carries the slogan.
 blocks, toc = convert(load(104))
 toc = [t for t in toc if t[0] != 'byen-ved-guldkysten']
 blocks = [b for b in blocks if 'id="byen-ved-guldkysten"' not in b]
-pages[(104, 'ombyen')] = [lead('Byen ved Guldkysten – en lille, charmerende by i Himmerland mellem Kattegat og Mariager Fjord.'), chips(toc)] + sectioned(blocks)
+pages[(104, 'ombyen')] = [lead('Med havet som nabo – en lille, charmerende by i Himmerland mellem Kattegat og Mariager Fjord.'), chips(toc)] + sectioned(blocks)
 
 # Fremtidsvisioner (309)
 blocks, toc = convert(load(309))
