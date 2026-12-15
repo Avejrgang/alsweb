@@ -27,7 +27,7 @@ add_action( 'enqueue_block_assets', function () {
 
 // Theme stylesheet on the front end.
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'alsby', get_theme_file_uri( 'assets/theme.css' ), array(), wp_get_theme()->get( 'Version' ) );
+	wp_enqueue_style( 'alsby', get_theme_file_uri( 'assets/theme.css' ), array(), (string) filemtime( get_theme_file_path( 'assets/theme.css' ) ) );
 } );
 
 // Anchor for the footer's "Til toppen" link.
@@ -177,13 +177,23 @@ add_filter( 'body_class', function ( $classes ) {
 	return $classes;
 } );
 
+// Conventus ticket boxes: hide past events + styling hooks – on pages with a billetserie embed.
+add_action( 'wp_enqueue_scripts', function () {
+	$post = get_post();
+	if ( ! is_singular() || ! $post || false === strpos( $post->post_content, 'billetserie.php' ) ) {
+		return;
+	}
+	$file = 'assets/tickets.js';
+	wp_enqueue_script( 'alsby-tickets', get_theme_file_uri( $file ), array(), (string) filemtime( get_theme_file_path( $file ) ), array( 'in_footer' => true ) );
+} );
+
 // AED map (Leaflet, self-hosted) on pages that contain .aed-map – currently Nyttig info (307).
 add_action( 'wp_enqueue_scripts', function () {
 	$post = get_post();
 	if ( ! is_singular() || ! $post || false === strpos( $post->post_content, 'aed-map' ) ) {
 		return;
 	}
-	$v = (string) filemtime( get_theme_file_path( 'assets/favicon.svg' ) );
+	$v = (string) filemtime( get_theme_file_path( 'assets/aed-map.js' ) );
 	wp_enqueue_style( 'leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
 	wp_enqueue_script( 'leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', array( 'in_footer' => true ) );
 	wp_enqueue_script( 'alsby-aed-map', get_theme_file_uri( 'assets/aed-map.js' ), array( 'leaflet' ), $v, array( 'in_footer' => true ) );
