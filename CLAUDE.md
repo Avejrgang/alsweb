@@ -56,6 +56,20 @@ Sådan holder Claude forbruget nede i det daglige:
 - Skriv til mig på **dansk**.
 - Kode, commit-beskeder og filnavne på engelsk.
 
+## Regel 4: GitHub følger med den lokale side
+Repo: **github.com/Avejrgang/alsweb** (offentligt). Forhåndsvisning: **https://avejrgang.github.io/alsweb/**
+(statisk kopi, noindex + "Forhåndsvisning"-bjælke; formularer/søgning virker ikke).
+
+- **Hver gang en ændring af den lokale side er færdig og committet**, kører Claude
+  `tools/publish_pages.sh` (brugerens beslutning 15/12-2026 – ingen ny bekræftelse nødvendig).
+  Scriptet eksporterer sitet (`tools/export_static.mjs` → `_site/`), lægger kopien på branch `gh-pages`
+  og pusher `main` + `gh-pages`.
+- Saml flere små ændringer i samme svar til én publicering – ikke én pr. linje CSS.
+- Push kun det, der er committet; scriptet stopper selv ved ucommittede ændringer eller hvis LocalWP er slukket.
+- Dette gælder kun GitHub-forhåndsvisningen. **Live-sitet alsby.dk er stadig omfattet af Regel 2.**
+- Repoet er offentligt: aldrig hemmeligheder, backups, `.wpress`, `wp-config.php` eller `Assets/` i git.
+- Filer over 95 MB lægges ikke på GitHub; eksporten linker dem fra alsby.dk i stedet.
+
 ---
 
 ## Teknisk opsætning
