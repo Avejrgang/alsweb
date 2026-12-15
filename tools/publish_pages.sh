@@ -32,7 +32,8 @@ if [[ -n "$parent" && "$(git rev-parse "$parent^{tree}")" == "$tree" ]]; then
 	echo "Preview unchanged."
 else
 	msg="GitHub Pages preview from $(git rev-parse --short main)"
-	commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "$msg")
+	parents=(); [[ -n "$parent" ]] && parents=(-p "$parent")
+	commit=$(git commit-tree "$tree" "${parents[@]}" -m "$msg")
 	git branch -f gh-pages "$commit"
 	echo "gh-pages -> $(git rev-parse --short gh-pages)"
 fi
