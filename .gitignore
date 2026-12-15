@@ -22,3 +22,6 @@ node_modules/
 # Brugerens egne kildefiler (store) og macOS-mappeikon
 /Assets/
 Icon?
+
+# Static GitHub Pages export (tools/export_static.mjs)
+/_site/
