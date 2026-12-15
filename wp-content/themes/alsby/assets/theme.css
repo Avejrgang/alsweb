@@ -110,7 +110,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 .news-card--text:has(a:focus-visible) { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 @media (max-width: 600px) {
 	.fp-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-	.fp-shortcut { grid-template-columns: 1fr; row-gap: .5rem; padding: 1rem; }
+	.fp-shortcut { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: .5rem !important; padding: 1rem; }
 	.fp-shortcut i { grid-row: auto; }
 	.fp-shortcut span { display: none; }
 }
@@ -354,7 +354,8 @@ html.lightbox-open { overflow: hidden; }
 
 /* Everything in DM Sans – also third-party embeds (Conventus tickets etc.) and form controls */
 .page-embed, .page-embed *, .wpcf7 *, button, input, select, textarea { font-family: inherit !important; }
-.fp-shortcut { align-content: center; row-gap: .15rem; }
+.fp-shortcut { align-content: center; row-gap: .1rem; }
+.fp-shortcut a, .fp-shortcut span { line-height: 1.25; }
 /* Billetsalg: organiser box centred */
 .page-id-2000 .page-org, .page-id-1645 .page-org { justify-content: center; align-items: center !important; }
 .page-id-759 .page-cards, .page-id-293 .page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
